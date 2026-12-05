@@ -136,7 +136,7 @@ or any other person, grades, documents, phone number, home address, student ID.
 |-----------|-----------------|-------------------------|
 | #01 Requirements | Scope, public/private content, stories, backlog | Authentication moved to exclusions (optional; a cosmetic login would earn no credit). Phone and student ID classified as *omitted*. |
 | #02 Design | Sitemap, wireframes, UML, multilingual plan | Changed from runtime JS translation to build-time static pages per language (works without JS, correct `lang` and metadata). |
-| #03 Prototype | First local version | Added separate Activities page; contact switched from PHP `mail()` (unreliable on free host) to `mailto:`. |
+| #03 Prototype | First local version | Added separate Activities page; contact switched from PHP `mail()` (unreliable on free host) to `mailto:`. **After seeing the prototype I rejected the first visual design (too plain) and asked for a cute Japanese theme with sakura animation, soft colours and unique icons → iteration 2 redesign (DD-5).** |
 | #04 Quality | Tests, defects, agentic review | See `docs/05-testing.md` and `docs/06-agentic-review.md`. |
 | #05 Launch | Public URL, evidence, demo | See `docs/07-launch.md`. |
 

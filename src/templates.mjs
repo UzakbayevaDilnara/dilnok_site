@@ -20,21 +20,71 @@ export const CSP_HEADER = CSP + "; frame-ancestors 'none'";
 const icon = {
   menu: '<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   arrow: '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  mail: '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+  mail: '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 8l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
 };
 
-// Decorative illustration for the home page: monogram + small bar chart (data analytics goal).
+// Five-petal sakura blossom (each petal has the characteristic notch at its tip).
+function blossom(cx, cy, r, cls = 'i-petal') {
+  const petal = `M0 0 C ${-0.55 * r} ${-0.35 * r} ${-0.6 * r} ${-0.95 * r} ${-0.18 * r} ${-r} L 0 ${-0.82 * r} L ${0.18 * r} ${-r} C ${0.6 * r} ${-0.95 * r} ${0.55 * r} ${-0.35 * r} 0 0Z`;
+  const petals = [0, 72, 144, 216, 288].map((a) => `<path d="${petal}" transform="rotate(${a})"/>`).join('');
+  // Outer <g> positions the flower; inner <g> can be animated with CSS transforms
+  // without overriding the position.
+  return `<g transform="translate(${cx} ${cy})"><g class="${cls}">${petals}<circle r="${0.17 * r}" class="i-core"/></g></g>`;
+}
+
+// Hand-made section icons in a Japanese motif (decorative: aria-hidden).
+const svgIcon = (body, extra = '') =>
+  `<svg class="ico${extra}" aria-hidden="true" focusable="false" viewBox="0 0 48 48" width="48" height="48">${body}</svg>`;
+const pageIcons = {
+  // Torii gate
+  index: svgIcon(`<circle cx="24" cy="26" r="20" class="i-soft"/>
+    <path d="M5 11 Q24 5 43 11 L42 15 Q24 10 6 15Z" class="i-seal"/>
+    <rect x="9" y="19" width="30" height="3.4" rx="1.2" class="i-seal"/>
+    <rect x="13" y="14" width="4" height="29" rx="1.6" class="i-seal"/><rect x="31" y="14" width="4" height="29" rx="1.6" class="i-seal"/>
+    <rect x="22" y="14" width="4" height="6" class="i-seal"/>${blossom(40, 38, 6)}`),
+  // Graduation cap with a blossom tassel
+  education: svgIcon(`<circle cx="24" cy="26" r="20" class="i-soft"/>
+    <path d="M12 23 v8 q12 7 24 0 v-8 l-12 5z" class="i-ink"/>
+    <path d="M3 18 L24 9 L45 18 L24 27Z" class="i-ink2"/>
+    <path d="M39 20 v11" class="i-line"/>${blossom(39, 35, 5)}`),
+  // Open book with a sakura bookmark
+  portfolio: svgIcon(`<circle cx="24" cy="26" r="20" class="i-soft"/>
+    <path d="M5 13 q10-4 19 2 v25 q-9-5-19-2z" class="i-paper"/><path d="M43 13 q-10-4 -19 2 v25 q9-5 19-2z" class="i-paper2"/>
+    <path d="M24 15 v25" class="i-line"/><path d="M10 20 q6-1.5 10 1 M10 25 q6-1.5 10 1 M28 21 q4-2.5 10-1 M28 26 q4-2.5 10-1" class="i-line thin"/>
+    <path d="M33 11 v12 l2.5-2 l2.5 2 v-12z" class="i-seal"/>${blossom(14, 33, 4)}`),
+  // Uchiwa fan with a blossom
+  activities: svgIcon(`<circle cx="24" cy="26" r="20" class="i-soft"/>
+    <rect x="22.4" y="30" width="3.2" height="15" rx="1.6" class="i-ink"/>
+    <circle cx="24" cy="19" r="14" class="i-paper"/><path d="M24 33 V6 M24 33 L14 9 M24 33 L34 9 M24 33 L10.5 15 M24 33 L37.5 15" class="i-line thin"/>
+    ${blossom(24, 19, 7)}`),
+  // Paper lantern (chōchin)
+  plans: svgIcon(`<circle cx="24" cy="26" r="20" class="i-soft"/>
+    <path d="M24 2 v4" class="i-line"/><rect x="18" y="6" width="12" height="4" rx="1.5" class="i-ink"/>
+    <ellipse cx="24" cy="24" rx="13" ry="14.5" class="i-seal"/>
+    <path d="M11.6 19 h24.8 M11 24 h26 M11.6 29 h24.8" class="i-line light"/>
+    <rect x="18" y="38" width="12" height="4" rx="1.5" class="i-ink"/><path d="M24 42 v5" class="i-line"/>`),
+  // Envelope sealed with a blossom
+  contact: svgIcon(`<circle cx="24" cy="26" r="20" class="i-soft"/>
+    <rect x="5" y="13" width="38" height="26" rx="5" class="i-paper"/>
+    <path d="M6 16 l18 13 l18-13" class="i-line"/>${blossom(24, 29, 7)}`)
+};
+
+// Home illustration: moon, Mt Fuji, a sakura branch and a hanko seal with initials.
 const heroArt = `
-<svg class="hero-art" aria-hidden="true" focusable="false" viewBox="0 0 240 240" width="240" height="240">
-  <circle cx="120" cy="120" r="112" class="art-ring"/>
-  <rect x="62" y="132" width="22" height="46" rx="4" class="art-bar b1"/>
-  <rect x="94" y="108" width="22" height="70" rx="4" class="art-bar b2"/>
-  <rect x="126" y="86" width="22" height="92" rx="4" class="art-bar b3"/>
-  <rect x="158" y="60" width="22" height="118" rx="4" class="art-bar b4"/>
-  <polyline points="73,120 105,96 137,74 169,48" class="art-line"/>
-  <circle cx="169" cy="48" r="6" class="art-dot"/>
-  <text x="120" y="212" text-anchor="middle" class="art-text">DU</text>
+<svg class="hero-art" aria-hidden="true" focusable="false" viewBox="0 0 320 300" width="320" height="300">
+  <circle cx="170" cy="150" r="120" class="art-moon"/>
+  <path d="M40 262 L128 150 Q136 140 146 140 L194 140 Q204 140 212 150 L300 262Z" class="art-fuji"/>
+  <path d="M128 150 Q136 140 146 140 L194 140 Q204 140 212 150 L198 168 L186 158 L172 172 L158 158 L144 170Z" class="art-snow"/>
+  <path d="M0 272 Q80 246 160 258 Q240 270 320 244 L320 300 L0 300Z" class="art-hill"/><path d="M0 286 Q110 268 200 280 Q270 288 320 274 L320 300 L0 300Z" class="art-hill2"/>
+  <path d="M0 36 Q70 40 120 74 Q150 94 196 92 M84 52 Q92 26 116 16 M126 78 Q134 112 164 128" class="art-branch"/>
+  ${blossom(58, 40, 15, 'art-bl b1')}${blossom(112, 18, 12, 'art-bl b2')}${blossom(118, 70, 17, 'art-bl b3')}
+  ${blossom(164, 128, 13, 'art-bl b4')}${blossom(196, 92, 11, 'art-bl b5')}${blossom(30, 66, 10, 'art-bl b6')}
+  <circle cx="150" cy="96" r="5" class="art-bud"/><circle cx="90" cy="70" r="4" class="art-bud"/>
+  <g transform="translate(246 196)"><g class="hanko"><rect x="-30" y="-30" width="60" height="60" rx="10" class="hanko-bg"/><rect x="-24" y="-24" width="48" height="48" rx="6" class="hanko-line"/><text x="0" y="9" text-anchor="middle" class="hanko-text">DU</text></g></g>
 </svg>`;
+
+// Falling sakura petals (pure CSS animation, hidden from assistive tech, off with reduced motion).
+const petals = `<div class="sakura" aria-hidden="true">${'<span class="petal"></span>'.repeat(18)}</div>`;
 
 function langSwitcher(ctx) {
   const items = ctx.site.languages
@@ -57,7 +107,7 @@ function header(ctx) {
   return `
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">DU</span><span class="brand-text"><span class="brand-name">${esc(t.site.name)}</span><span class="brand-role">${esc(t.site.role)}</span></span></a>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg aria-hidden="true" viewBox="-10 -10 20 20" width="18" height="18" focusable="false">${blossom(0, 0, 9, 'bm-bl')}</svg><span>DU</span></span><span class="brand-text"><span class="brand-name">${esc(t.site.name)}</span><span class="brand-role">${esc(t.site.role)}</span></span></a>
     ${langSwitcher(ctx)}
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" hidden>${icon.menu}<span>${esc(t.ui.menu)}</span></button>
     <nav id="main-nav" class="main-nav" aria-label="${esc(t.ui.mainNav)}"><ul>${links}</ul></nav>
@@ -112,6 +162,7 @@ export function layout(ctx, body, { scripts = [] } = {}) {
   ${js}
 </head>
 <body class="page-${page}">
+  ${petals}
   <a class="skip-link" href="#main">${esc(t.ui.skip)}</a>
   ${header(ctx)}
   <main id="main" tabindex="-1">
@@ -123,9 +174,10 @@ ${body}
 `;
 }
 
-function pageHead(p, extra = '') {
+function pageHead(p, extra = '', page = '') {
   return `
     <section class="page-head wrap reveal">
+      ${pageIcons[page] ? `<div class="page-icon">${pageIcons[page]}</div>` : ''}
       <h1>${esc(p.h1)}</h1>
       ${p.lead ? `<p class="lead">${esc(p.lead)}</p>` : ''}
       ${extra}
@@ -152,7 +204,7 @@ function section(s, i) {
 
 export function renderGeneric(ctx) {
   const p = ctx.t.pages[ctx.page];
-  return pageHead(p) + p.sections.map(section).join('');
+  return pageHead(p, '', ctx.page) + p.sections.map(section).join('');
 }
 
 export function renderHome(ctx) {
@@ -160,7 +212,7 @@ export function renderHome(ctx) {
   const p = t.pages.index;
   const cards = p.cards
     .map(
-      (c) => `<a class="card card-link" href="${esc(c.page)}.html"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="card-more">${esc(t.ui.readMore)} ${icon.arrow}</span></a>`
+      (c) => `<a class="card card-link" href="${esc(c.page)}.html"><span class="card-icon">${pageIcons[c.page] || ''}</span><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="card-more">${esc(t.ui.readMore)} ${icon.arrow}</span></a>`
     )
     .join('');
   return `
@@ -222,7 +274,7 @@ export function renderContact(ctx) {
         <h2 id="privacy-title">${esc(p.privacyHeading)}</h2>
         <ul class="check-list">${p.privacy.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       </section>`;
-  return `${pageHead(p, emailLine)}
+  return `${pageHead(p, emailLine, 'contact')}
     <div class="wrap contact-grid reveal">${form}${privacy}
     </div>`;
 }
@@ -254,9 +306,10 @@ export function renderRoot(all, site) {
   <script src="assets/js/lang.js" defer></script>
 </head>
 <body class="page-root" data-root="true">
+  ${petals}
   <main id="main" class="root-main">
     <div class="root-card reveal">
-      <span class="brand-mark big" aria-hidden="true">DU</span>
+      <div class="root-art">${heroArt}</div>
       <h1>${esc(def.site.name)} <span class="muted" lang="en">/ ${esc(all.en.site.name)}</span></h1>
       <p class="root-prompt"><span lang="kk">${esc(all.kk.ui.languageNav)}</span> · <span lang="ru">${esc(all.ru.ui.languageNav)}</span> · <span lang="en">${esc(all.en.ui.languageNav)}</span></p>
       <nav aria-label="${esc(def.ui.languageNav)} / ${esc(all.en.ui.languageNav)}"><ul class="root-langs">${buttons}</ul></nav>
@@ -287,9 +340,10 @@ export function render404(all, site) {
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body class="page-404">
+  ${petals}
   <main id="main" class="root-main">
     <div class="root-card">
-      <p class="nf-code" aria-hidden="true">404</p>
+      <div class="page-icon center">${pageIcons.plans}</div><p class="nf-code" aria-hidden="true">404</p>
       <h1><span lang="kk">${esc(all.kk.notFound.title)}</span> · <span lang="ru">${esc(all.ru.notFound.title)}</span> · <span lang="en">${esc(all.en.notFound.title)}</span></h1>
       ${blocks}
     </div>

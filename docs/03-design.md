@@ -97,6 +97,18 @@ message to the visitor's mail program through a `mailto:` URL.
   cosmetic login would earn no credit and add risk.
 - *Trade-off:* no place for private photos — by design they are not published at all.
 
+**DD-5: "Sakura" visual theme with CSS-only animation (after prototype review).**
+- *Why:* the student found the first design too plain and asked for a cute Japanese style:
+  falling sakura petals, soft pink colours, unique icons.
+- *How:* 18 petals are empty `<span>`s animated purely with CSS (`transform`, GPU-friendly);
+  the home illustration (moon, Mt Fuji, sakura branch, hanko seal "DU") and six section icons
+  (torii, graduation cap, open book, uchiwa fan, paper lantern, sealed envelope) are hand-written
+  inline SVG; seigaiha wave pattern and blossom bullets are CSS `data:` SVGs. Night-sakura dark theme.
+- *Trade-off:* page weight grew from 26 KB to ≈ 48 KB (still < 100 KB budget, NFR-06) and continuous
+  animation costs some battery. Mitigations: petals are `pointer-events: none`, `aria-hidden`,
+  reduced to 10 on phones, and completely removed with `prefers-reduced-motion`. Contrast re-tested
+  (E14, E20) in light and dark themes.
+
 ## 8. Reuse and licences
 
 | Reused item | Where | Licence |

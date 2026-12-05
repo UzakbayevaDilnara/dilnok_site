@@ -22,7 +22,7 @@ same key. The build stops if a key is missing in any language (see `tests/conten
 |-------|------|---------------|---------|
 | `assets/img/favicon.svg` (initials "DU") | Icon | Created for this project | MIT (project licence) |
 | Home page bar-chart / monogram illustration (inline SVG) | Illustration | Created for this project | MIT |
-| Inline SVG icons (menu, arrow, mail) | Icons | Hand-written for this project | MIT |
+| Inline SVG icons (menu, arrow, mail, torii, cap, book, fan, lantern, envelope, sakura blossom), Fuji/sakura illustration, hanko seal, seigaiha pattern, CSS petals | Icons / illustration | Hand-written for this project | MIT |
 | Fonts | — | System fonts only; nothing downloaded | — |
 | Photographs, certificates | — | **None published** | — |
 

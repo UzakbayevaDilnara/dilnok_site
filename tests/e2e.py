@@ -128,7 +128,7 @@ def main():
         for lang in LANGS:
             for page in PAGES:
                 pg.goto(f'{base}{lang}/{page}.html')
-                pg.wait_for_timeout(900)  # let entrance animations finish
+                pg.wait_for_timeout(1900)  # let entrance animations finish
                 pg.screenshot(path=f'{SHOTS}/desktop-{lang}-{page}.png', full_page=True)
 
         # E05 desktop navigation fits in one row
@@ -162,7 +162,7 @@ def main():
         pg.goto(f'{base}kk/index.html')
         btn = pg.locator('.menu-btn')
         hidden_before = not pg.locator('#main-nav').is_visible()
-        pg.wait_for_timeout(900)
+        pg.wait_for_timeout(1900)
         pg.screenshot(path=f'{SHOTS}/mobile-kk-index.png', full_page=True)
         btn.click()
         pg.wait_for_timeout(300)
@@ -192,7 +192,7 @@ def main():
         for lang in LANGS:
             for page in PAGES:
                 pg.goto(f'{base}{lang}/{page}.html')
-                pg.wait_for_timeout(900)
+                pg.wait_for_timeout(1900)
                 pg.screenshot(path=f'{SHOTS}/mobile-{lang}-{page}.png', full_page=True)
         ctx.close()
 
