@@ -1,9 +1,20 @@
 {
-  "languages": ["kk", "ru", "en"],
+  "languages": [
+    "kk",
+    "ru",
+    "en"
+  ],
   "defaultLanguage": "kk",
-  "pages": ["index", "education", "portfolio", "activities", "plans", "contact"],
-  "contactEmail": "",
+  "pages": [
+    "index",
+    "education",
+    "portfolio",
+    "activities",
+    "plans",
+    "contact"
+  ],
+  "contactEmail": "d_uzakbayeva@kbtu.kz",
   "baseUrl": "",
-  "repositoryUrl": "",
+  "repositoryUrl": "https://github.com/UzakbayevaDilnara/dilnok_site",
   "year": 2026
 }

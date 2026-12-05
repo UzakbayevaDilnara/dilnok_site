@@ -40,16 +40,16 @@ No external images, icon packs, fonts, CSS frameworks or JavaScript libraries ar
 | Name of TikTok account | **Omitted** | Not needed; avoids linking a personal social account |
 | Tutoring at a UNT preparation centre | Public (generic) | Name and address of the centre **omitted** |
 | Brother's role as motivation | Public (generic) | Name **omitted**; no permission sought to name him → he is not identified |
-| Contact e-mail | Public | Dedicated study e-mail only; form opens visitor's own mail program |
+| Contact e-mail (`d_uzakbayeva@kbtu.kz`) | Public | University e-mail, not a personal one; form opens the visitor's own mail program |
 | Photographs of the student | **Omitted** | Not required; reduces risk |
 | Photographs of other people (students, colleagues) | **Omitted** | No permission obtained |
 | Grades, GPA, transcripts, certificates | **Omitted** | Forbidden by brief |
 | Phone number, home address, IIN, student ID | **Omitted / private** | Forbidden by brief |
 | Date of birth, age | **Omitted** | Not needed |
 
-Permission: no information or photograph about another identifiable person is published,
-so no third-party permission is required. The brother is mentioned only as "my older brother",
-with his agreement to be mentioned to be confirmed by the student before launch.
+Permission: no information or photograph about another identifiable person is published.
+The brother is mentioned only as "my older brother" (no name); the student confirmed on
+2026-12-06 that this mention is fine to publish.
 
 ## 3. Privacy and ethical risk assessment
 
