@@ -1,0 +1,24 @@
+%% Sequence diagram - switching language (US-01, AC-02, AC-03)
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant S as InfinityFree (HTTPS)
+    participant LS as localStorage
+    V->>B: Open https://<subdomain>/
+    B->>S: GET /index.html
+    S-->>B: Language choice page
+    B->>LS: read "lang"
+    alt saved language exists
+        LS-->>B: "ru"
+        B->>S: GET /ru/index.html (redirect)
+    else no saved language
+        B-->>V: Show Қазақша / Русский / English
+        V->>B: Click "Қазақша"
+        B->>LS: save "kk"
+        B->>S: GET /kk/index.html
+    end
+    S-->>B: Page (html lang="kk")
+    V->>B: On /kk/education.html click "EN"
+    B->>LS: save "en"
+    B->>S: GET /en/education.html (same page, other language)
+    S-->>B: Page (html lang="en")

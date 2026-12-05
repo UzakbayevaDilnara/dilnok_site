@@ -1,0 +1,18 @@
+%% Sequence diagram - contact form (US-05, AC-08, AC-09)
+sequenceDiagram
+    actor V as Visitor
+    participant F as Contact form (contact.html)
+    participant JS as form.js
+    participant M as Visitor's mail program
+    V->>F: Fill name, e-mail, message
+    V->>F: Press "Send"
+    F->>JS: submit event
+    JS->>JS: validate(fields) using messages in data-* attributes
+    alt invalid input
+        JS-->>F: show error next to field (aria-describedby)
+        JS-->>F: focus first invalid field
+    else valid input
+        JS->>JS: build mailto: URL (encodeURIComponent)
+        JS->>M: window.location = mailto:...
+        M-->>V: New e-mail pre-filled (nothing sent to server)
+    end

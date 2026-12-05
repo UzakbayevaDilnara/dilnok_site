@@ -1,0 +1,43 @@
+%% Class diagram - main modules of the generator and client scripts
+classDiagram
+    class Build {
+      +languages: string[]
+      +pages: PageId[]
+      +loadContent(lang) Content
+      +checkKeyParity(contents) void
+      +renderAll() void
+      +copyAssets() void
+    }
+    class Templates {
+      +layout(ctx, body) string
+      +header(ctx) string
+      +languageSwitcher(ctx) string
+      +footer(ctx) string
+      +renderPage(pageId, ctx) string
+    }
+    class Content {
+      +meta
+      +nav
+      +ui
+      +pages
+      +form
+    }
+    class LangJs {
+      +saveChoice(lang)
+      +redirectIfSaved()
+    }
+    class MenuJs {
+      +toggle()
+      +closeOnEscape()
+    }
+    class FormJs {
+      +validate(field) string|null
+      +showError(field, msg)
+      +buildMailto(data) string
+    }
+    Build --> Templates : uses
+    Build --> Content : loads 3x
+    Templates --> Content : reads
+    Templates ..> LangJs : includes script
+    Templates ..> MenuJs : includes script
+    Templates ..> FormJs : includes on contact page

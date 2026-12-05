@@ -1,0 +1,18 @@
+%% Sitemap - Dilnara Uzakbayeva personal website
+flowchart TD
+    ROOT["/ (index.html)<br/>Language choice"] --> KK["/kk/"]
+    ROOT --> RU["/ru/"]
+    ROOT --> EN["/en/"]
+    subgraph PAGES["Same 6 pages in every language"]
+      H["index.html<br/>Home"]
+      E["education.html<br/>Education"]
+      P["portfolio.html<br/>Subjects, skills, projects"]
+      A["activities.html<br/>Hobbies, tutoring, achievements"]
+      PL["plans.html<br/>Future plans"]
+      C["contact.html<br/>Contact + privacy"]
+    end
+    KK --> H
+    RU --> H
+    EN --> H
+    H --- E --- P --- A --- PL --- C
+    NF["404.html<br/>trilingual"] -.-> ROOT

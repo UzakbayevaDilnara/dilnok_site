@@ -1,0 +1,28 @@
+%% Component diagram - build-time static site generation
+flowchart LR
+    subgraph SRC["Source (repository)"]
+      KKJ["content/kk.json"]
+      RUJ["content/ru.json"]
+      ENJ["content/en.json"]
+      SITE["content/site.json<br/>(e-mail, base URL)"]
+      TPL["src/templates.mjs<br/>layout + page renderers"]
+      BLD["src/build.mjs<br/>generator + checks"]
+      CSS["assets/css/style.css"]
+      JS1["assets/js/lang.js"]
+      JS2["assets/js/menu.js"]
+      JS3["assets/js/form.js"]
+      HT[".htaccess / robots.txt"]
+    end
+    subgraph OUT["dist/ (uploaded to InfinityFree htdocs)"]
+      ROOTP["index.html + 404.html"]
+      LKK["kk/*.html"]
+      LRU["ru/*.html"]
+      LEN["en/*.html"]
+      ASSETS["assets/"]
+    end
+    KKJ & RUJ & ENJ & SITE --> BLD
+    TPL --> BLD
+    BLD --> ROOTP & LKK & LRU & LEN
+    CSS & JS1 & JS2 & JS3 --> ASSETS
+    HT --> OUT
+    TEST["tests/*.mjs<br/>(key parity, links, a11y, layout)"] -.checks.-> OUT

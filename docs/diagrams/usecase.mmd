@@ -1,0 +1,18 @@
+%% Use-case view (Mermaid has no native use-case diagram; actors and use cases as a flowchart)
+flowchart LR
+    V(("Visitor"))
+    T(("Teacher / TA"))
+    O(("Owner (Dilnara)"))
+    subgraph SYS["Personal website"]
+      UC1(["Choose language"])
+      UC2(["Read introduction"])
+      UC3(["View education & subjects"])
+      UC4(["View activities & plans"])
+      UC5(["Send message via contact form"])
+      UC6(["Read privacy statement"])
+      UC7(["Update content & redeploy"])
+    end
+    V --- UC1 & UC2 & UC3 & UC4 & UC5 & UC6
+    T --- UC1 & UC3
+    O --- UC7
+    UC5 -. include .-> UC6
