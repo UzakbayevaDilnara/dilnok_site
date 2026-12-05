@@ -4,9 +4,9 @@
 
 | Level | Tool | Command | Count |
 |-------|------|---------|-------|
-| Static / unit tests (content, generated HTML, security rules) | Node.js `node:test` | `node --test tests/*.test.mjs` | 14 (T01–T14) |
-| End-to-end browser tests (Chromium, desktop + mobile emulation) | Playwright (Python) | `python3 tests/e2e.py` | 19 (E01–E17, E03b, E07b) |
-| Deployed-site tests (same browser suite against the public HTTPS URL) | Playwright | `python3 tests/e2e.py https://<subdomain>/` | 17 + HTTPS checks |
+| Static / unit tests (content, generated HTML, security rules) | Node.js `node:test` | `node --test tests/*.test.mjs` | 17 (T01–T17) |
+| End-to-end browser tests (Chromium, desktop + mobile emulation) | Playwright (Python) | `python3 tests/e2e.py` | 22 (E01–E20, E03b, E07b) |
+| Deployed-site tests (same browser suite against the public HTTPS URL) | Playwright | `python3 tests/e2e.py https://<subdomain>/` | 22 + HTTPS checks |
 | Manual user test with another person | Checklist in §5 | — | 1 session |
 
 Raw results: `docs/evidence/e2e-results.json` (local) and `docs/evidence/e2e-results-deployed.json` (deployed).
@@ -24,17 +24,17 @@ Screenshots: `docs/evidence/screens/` (36 page screenshots desktop + mobile, men
 | AC-06 ≥ 4 subjects with descriptions | FR-03 | T01, screenshots `desktop-*-portfolio.png` | PASS |
 | AC-07 hobbies, tutoring, achievements | FR-04 | T01, screenshots `desktop-*-activities.png` | PASS |
 | AC-08 translated errors, focus first invalid | FR-09 | T12, E09 (kk, ru, en) | PASS (after fix D-03) |
-| AC-09 mailto, nothing sent to server | FR-09, NFR-05 | E10 | PASS |
+| AC-09 mailto, nothing sent to server | FR-09, NFR-05 | E10, E19, T15 | PASS (after R-01, R-03) |
 | AC-10 privacy statement | FR-06, NFR-04 | E11, T10 | PASS |
-| AC-11 no horizontal scroll at 360 px, menu button | NFR-01 | E06 (5 widths × 19 pages), E07, E07b | PASS |
+| AC-11 no horizontal scroll at 360 px, menu button | NFR-01 | E06 (5 widths × 19 pages), E07, E07b, E18 | PASS (after R-05) |
 | AC-12 skip link + visible focus | NFR-03 | E08 | PASS |
 | AC-13 one h1, unique title, alt text | NFR-03 | T05, E13 | PASS |
 | AC-14 trilingual 404 | FR-10 | T14, E12 | PASS |
 | — navigation on every page, current page marked | FR-11 | T08 | PASS |
 | — navigation fits one row on desktop | NFR-02 | E05 | PASS (after fix D-01) |
-| — colour contrast ≥ 4.5:1 | NFR-03 | E14 (light + dark) | PASS (after fix D-04) |
+| — colour contrast ≥ 4.5:1 text, ≥ 3:1 fields | NFR-03 | E14 (light + dark), E20 | PASS (after D-04, R-04) |
 | — no cookies, trackers, third-party requests | NFR-04 | T09, E15 | PASS |
-| — CSP, escaping, no inline scripts | NFR-05 | T03, T09, E15 | PASS |
+| — CSP, escaping, no inline scripts | NFR-05 | T03, T09, T16, E15 | PASS |
 | — page weight < 100 KB | NFR-06 | build size budget (26 KB) | PASS |
 | — content separated, single source per language | NFR-07 | T01, T02, review | PASS |
 | — UTF-8, Kazakh letters | NFR-08 | T05, T11, E17 | PASS |
@@ -59,6 +59,9 @@ Screenshots: `docs/evidence/screens/` (36 page screenshots desktop + mobile, men
 | T12 | Form labels, `aria-describedby`, translated error messages | forms |
 | T13 | No lorem/TODO/placeholder text | quality |
 | T14 | 404 links to the three home pages | error handling |
+| T15 | Contact form enabled when e-mail configured | forms |
+| T16 | `.htaccess` CSP equals meta CSP | security |
+| T17 | Release build refuses empty contact e-mail | process |
 | E01–E04 | Language entry page, switching, memory, hero | navigation / i18n |
 | E05 | Desktop menu on one row at 1024–1440 px | responsive |
 | E06 | No horizontal scroll at 320/360/768/1280/1920 px | responsive |
@@ -71,6 +74,9 @@ Screenshots: `docs/evidence/screens/` (36 page screenshots desktop + mobile, men
 | E15 | Console errors, CSP violations, third-party requests | security / browser |
 | E16 | Site usable without JavaScript | dependability |
 | E17 | Kazakh glyphs rendered by a real font | i18n |
+| E18 | Landscape phone: open menu never hides links | responsive |
+| E19 | Over-long message → translated notice, no broken mailto | forms / error handling |
+| E20 | Form field border contrast ≥ 3:1 | accessibility |
 
 **Browser compatibility:** automated tests run in Chromium (desktop and mobile emulation).
 Manual checks in other browsers are recorded in §5 (to be completed by the student on her own devices).
@@ -87,7 +93,7 @@ Manual checks in other browsers are recorded in §5 (to be completed by the stud
 | D-06 | T05 | Test demanded unique titles across languages, but kk and ru share "Портфолио" legitimately — **test defect**. | Uniqueness checked within each language. | same | T05 PASS |
 | D-07 | T10 | Privacy regex matched `@example.com` in the e-mail hint as a "TikTok handle" — **test defect**. | Regex requires a handle to start a word. | same | T10 PASS |
 
-Defects found during agentic review are listed in `docs/06-agentic-review.md`.
+Defects found during the agentic review (R-01…R-15) and their regression tests (T15–T17, E18–E20) are listed in `docs/06-agentic-review.md`.
 
 ## 5. Manual user test (with another person)
 

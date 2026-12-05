@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: T01 translations have identical keys and list lengths, no empty strings (NFR-08)
+ok 1 - T01 translations have identical keys and list lengths, no empty strings (NFR-08)
+  ---
+  duration_ms: 2.783456
+  type: 'test'
+  ...
+# Subtest: T02 parity check detects a missing translation
+ok 2 - T02 parity check detects a missing translation
+  ---
+  duration_ms: 1.295837
+  type: 'test'
+  ...
+# Subtest: T03 esc() neutralises HTML injection (NFR-05)
+ok 3 - T03 esc() neutralises HTML injection (NFR-05)
+  ---
+  duration_ms: 3.623931
+  type: 'test'
+  ...
+# Subtest: T04 all 18 language pages + root + 404 are generated
+ok 4 - T04 all 18 language pages + root + 404 are generated
+  ---
+  duration_ms: 0.374779
+  type: 'test'
+  ...
+# Subtest: T05 each page: correct lang, UTF-8, one h1, unique title, description (AC-13, NFR-08)
+ok 5 - T05 each page: correct lang, UTF-8, one h1, unique title, description (AC-13, NFR-08)
+  ---
+  duration_ms: 3.396672
+  type: 'test'
+  ...
+# Subtest: T06 language switcher links to the same page in every language (AC-02)
+ok 6 - T06 language switcher links to the same page in every language (AC-02)
+  ---
+  duration_ms: 8.383257
+  type: 'test'
+  ...
+# Subtest: T07 every internal link and asset resolves (no broken links)
+ok 7 - T07 every internal link and asset resolves (no broken links)
+  ---
+  duration_ms: 6.305207
+  type: 'test'
+  ...
+# Subtest: T08 navigation has every page and marks the current one (FR-11)
+ok 8 - T08 navigation has every page and marks the current one (FR-11)
+  ---
+  duration_ms: 1.479826
+  type: 'test'
+  ...
+# Subtest: T09 security: CSP present, no inline scripts/handlers/styles, no external resources (NFR-04, NFR-05)
+ok 9 - T09 security: CSP present, no inline scripts/handlers/styles, no external resources (NFR-04, NFR-05)
+  ---
+  duration_ms: 1.974741
+  type: 'test'
+  ...
+# Subtest: T10 privacy: no phone numbers, IIN, grades or TikTok handle in content (NFR-04)
+ok 10 - T10 privacy: no phone numbers, IIN, grades or TikTok handle in content (NFR-04)
+  ---
+  duration_ms: 1.190233
+  type: 'test'
+  ...
+# Subtest: T11 Kazakh-specific letters are present and encoded as UTF-8 in output
+ok 11 - T11 Kazakh-specific letters are present and encoded as UTF-8 in output
+  ---
+  duration_ms: 0.398695
+  type: 'test'
+  ...
+# Subtest: T12 contact form: labels, validation messages per language, aria wiring (FR-09)
+ok 12 - T12 contact form: labels, validation messages per language, aria wiring (FR-09)
+  ---
+  duration_ms: 0.886812
+  type: 'test'
+  ...
+# Subtest: T13 no placeholder or lorem text left in output
+ok 13 - T13 no placeholder or lorem text left in output
+  ---
+  duration_ms: 1.109727
+  type: 'test'
+  ...
+# Subtest: T14 404 page uses absolute links to all three home pages (AC-14)
+ok 14 - T14 404 page uses absolute links to all three home pages (AC-14)
+  ---
+  duration_ms: 0.245538
+  type: 'test'
+  ...
+# Subtest: T15 contact form is enabled when an e-mail is configured (R-01)
+ok 15 - T15 contact form is enabled when an e-mail is configured (R-01)
+  ---
+  duration_ms: 0.304019
+  type: 'test'
+  ...
+# Subtest: T16 .htaccess CSP header equals the <meta> CSP + frame-ancestors (R-06)
+ok 16 - T16 .htaccess CSP header equals the <meta> CSP + frame-ancestors (R-06)
+  ---
+  duration_ms: 0.235871
+  type: 'test'
+  ...
+# Subtest: T17 release build refuses to run without a contact e-mail (R-01)
+ok 17 - T17 release build refuses to run without a contact e-mail (R-01)
+  ---
+  duration_ms: 83.917347
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 251.747232
