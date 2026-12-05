@@ -69,7 +69,7 @@
       "name": "Landscape phone 640x360: last menu link fully visible when menu is open",
       "requirement": "NFR-01, NFR-03",
       "result": "PASS",
-      "detail": "y=160"
+      "detail": "y=161"
     },
     {
       "id": "E08",

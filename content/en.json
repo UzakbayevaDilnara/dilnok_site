@@ -63,9 +63,14 @@
       ],
       "thanks": {
         "heading": "Gratitude corner",
-        "to": "To Zhomart agai",
-        "text": "Thank you very much for the Software Engineering course and this assignment! Thanks to you, for the first time I went through the whole path myself — from requirements to testing and publishing a website. I am grateful for your knowledge and your time.",
-        "signature": "With respect, Dilnara"
+        "to": "Zhomart agai, I want to give you a special thank-you! 🥹❤️",
+        "paragraphs": [
+          "Honestly, teachers like you are very rare. I love not only the way you explain the lessons, but also that you are on the same wavelength with us: your energy and the atmosphere in every class. We feel free in your lessons, and that atmosphere itself is a special motivation.",
+          "Your motivational words at the end of the lessons are something else. Sometimes just one sentence of yours makes us think, inspires us and gives us the strength to move forward. From you we learn not only the subject, but also a way of looking at life.",
+          "I am truly grateful for your energy, your positivity and the way you treat us. We leave every class of yours in a special mood. Please always stay the same strong agai with a powerful aura, full of energy and loving your work!",
+          "Thank you so much for your work! Learning from a teacher like you is a great opportunity for us! ❤️"
+        ],
+        "signature": "Dilnara"
       }
     },
     "education": {

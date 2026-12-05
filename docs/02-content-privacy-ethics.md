@@ -7,7 +7,7 @@ same key. The build stops if a key is missing in any language (see `tests/conten
 
 | Page | Content item | KK | RU | EN | Source / owner |
 |------|-------------|----|----|----|----------------|
-| Home | Name, one-line intro, career goal, quick links, gratitude note to the teacher | ✔ | ✔ | ✔ | Text by the student (D. Uzakbayeva); thank-you text drafted with AI, approved/edited by the student |
+| Home | Name, one-line intro, career goal, quick links, gratitude note to the teacher | ✔ | ✔ | ✔ | Text by the student (D. Uzakbayeva); Kazakh thank-you text written by the student herself (verbatim); Russian/English translated with AI |
 | Education | KBTU, Information Systems, 3rd year, school No. 3 (Aktobe) | ✔ | ✔ | ✔ | Student |
 | Portfolio | 4 completed subjects + descriptions; skills; this website as a project | ✔ | ✔ | ✔ | Subject list: student. Descriptions: drafted with AI from typical course topics, **to be checked by the student against the KBTU syllabi** (review R-09) |
 | Activities | Hobbies (anime, short-video creation), tutoring informatics for UNT, achievements | ✔ | ✔ | ✔ | Student |

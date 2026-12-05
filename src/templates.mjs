@@ -243,7 +243,7 @@ export function renderHome(ctx) {
         <svg class="ema-flower" aria-hidden="true" focusable="false" viewBox="-12 -12 24 24" width="44" height="44">${blossom(0, 0, 11, 'i-petal')}</svg>
         <blockquote>
           <p class="ema-to">${esc(p.thanks.to)}</p>
-          <p>${esc(p.thanks.text)}</p>
+          ${p.thanks.paragraphs.map((x) => `<p>${esc(x)}</p>`).join('')}
         </blockquote>
         <figcaption>— ${esc(p.thanks.signature)}</figcaption>
       </figure>

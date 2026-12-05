@@ -169,6 +169,7 @@ main:focus { outline: none; }
 .sakura-front .petal:nth-child(4) { left: 33%; width: 16px; height: 13px; animation-duration: 19s, 4.6s; animation-delay: -7s, -2.2s; }
 .sakura-front .petal:nth-child(5) { left: 34%; width: 12px; height: 10px; animation-duration: 24s, 3.7s; animation-delay: -15s, -0.1s; }
 .sakura-front .petal:nth-child(6) { left: 8%; width: 14px; height: 11px; animation-duration: 23s, 3.4s; animation-delay: -8s, -1.8s; }
+@media (max-width: 640px) { .ema { padding: 88px 22px 26px; } .ema-flower { right: 26px; top: 50px; width: 30px; } }
 @media (max-width: 640px) { .sakura .petal:nth-child(n+21) { display: none; } .sakura-front .petal:nth-child(n+4) { display: none; } }
 
 @keyframes fall {
@@ -410,10 +411,10 @@ main:focus { outline: none; }
 .tags li:hover { transform: translateY(-2px) rotate(-1deg); background: var(--accent-soft); }
 
 /* ---------- Gratitude corner: an "ema" wooden plaque ---------- */
-.thanks-corner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.thanks-corner { display: flex; flex-direction: column; align-items: center; text-align: center; overflow-x: clip; padding-bottom: 40px; } /* the swinging plaque must not cause horizontal scroll on phones */
 .thanks-corner h2 { justify-content: center; }
 .ema {
-  position: relative; margin: 34px 0 0; max-width: 620px; width: 100%;
+  position: relative; margin: 34px 0 0; max-width: 780px; width: 100%;
   padding: 92px 38px 32px;
   background:
     repeating-linear-gradient(92deg, rgba(150, 100, 60, .06) 0 2px, transparent 2px 9px),
@@ -439,9 +440,10 @@ main:focus { outline: none; }
 .ema-flower .i-petal path { fill: var(--petal-2); }
 .ema-flower .i-core { fill: #fff3c4; }
 .ema blockquote { margin: 0; }
-.ema blockquote p { margin: 0 0 .8em; font-size: 1.05rem; }
+.ema blockquote p { margin: 0 0 .9em; font-size: 1.04rem; text-align: left; }
+.ema blockquote .ema-to { text-align: center; }
 .ema .ema-to { font-weight: 900; font-size: 1.25rem; color: #9c2442; }
-.ema figcaption { font-weight: 800; color: #6b3f2a; }
+.ema figcaption { font-weight: 800; color: #6b3f2a; text-align: right; font-size: 1.1rem; }
 @keyframes ema-swing { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
 
 /* ---------- Contact ---------- */
