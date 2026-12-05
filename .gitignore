@@ -1,0 +1,8 @@
+dist/
+node_modules/
+.env
+*.ftpconfig
+sftp-config.json
+.vscode/
+test-results/
+evidence/tmp/
