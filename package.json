@@ -1,0 +1,14 @@
+{
+  "name": "dilnara-uzakbayeva-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trilingual (KK/RU/EN) personal website of Dilnara Uzakbayeva — Software Engineering TSIS #01, KBTU",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node src/build.mjs && node --test tests/",
+    "serve": "node src/build.mjs && npx --yes serve dist -l 8080"
+  },
+  "engines": { "node": ">=18" }
+}

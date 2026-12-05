@@ -1,0 +1,187 @@
+{
+  "meta": { "lang": "en", "langName": "English", "short": "EN", "ogLocale": "en_US" },
+  "site": {
+    "name": "Dilnara Uzakbayeva",
+    "role": "Information Systems student · KBTU"
+  },
+  "nav": {
+    "index": "Home",
+    "education": "Education",
+    "portfolio": "Portfolio",
+    "activities": "Activities",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "mainNav": "Main navigation",
+    "languageNav": "Choose language",
+    "footerNote": "Built with HTML, CSS and JavaScript. Hosted on InfinityFree.",
+    "privacyLink": "Privacy",
+    "sourceLink": "Source code",
+    "rights": "Content © Dilnara Uzakbayeva",
+    "readMore": "Read more"
+  },
+  "pages": {
+    "index": {
+      "title": "Dilnara Uzakbayeva — Information Systems student at KBTU",
+      "description": "Personal website of Dilnara Uzakbayeva, a 3rd-year Information Systems student at KBTU who wants to become a data analyst.",
+      "eyebrow": "Hello, I am",
+      "h1": "Dilnara Uzakbayeva",
+      "lead": "I am a 3rd-year Information Systems student at Kazakh-British Technical University (KBTU). Outside of classes I teach informatics to school students preparing for the UNT.",
+      "goal": "My goal is to become a qualified data analyst.",
+      "ctaPrimary": "See my portfolio",
+      "ctaSecondary": "Contact me",
+      "cardsHeading": "On this website",
+      "cards": [
+        { "page": "education", "title": "Education", "text": "KBTU, Information Systems, and the school where I studied before." },
+        { "page": "portfolio", "title": "Portfolio", "text": "Subjects I have completed and the skills I am building." },
+        { "page": "activities", "title": "Activities", "text": "Tutoring informatics, hobbies and what I am proud of." },
+        { "page": "plans", "title": "Plans", "text": "Why I want to work in data analytics and my next steps." }
+      ]
+    },
+    "education": {
+      "title": "Education — Dilnara Uzakbayeva",
+      "description": "Education of Dilnara Uzakbayeva: Information Systems at KBTU and school No. 3 in Aktobe.",
+      "h1": "Education",
+      "lead": "Where I study now and where my education started.",
+      "sections": [
+        {
+          "heading": "Kazakh-British Technical University (KBTU)",
+          "meta": "Almaty · Bachelor's programme · 3rd year",
+          "paragraphs": [
+            "I study Information Systems at KBTU. The programme combines programming, databases, mathematics and the design of information systems that help organisations work with data."
+          ],
+          "list": [
+            "Major: Information Systems",
+            "Year of study: 3rd year",
+            "Currently studying: Software Engineering, where this website is my individual project"
+          ]
+        },
+        {
+          "heading": "School No. 3, Aktobe",
+          "meta": "Secondary education",
+          "paragraphs": [
+            "Before university I studied at school No. 3 in Aktobe, where I completed my secondary education and prepared for the UNT."
+          ]
+        }
+      ]
+    },
+    "portfolio": {
+      "title": "Portfolio — Dilnara Uzakbayeva",
+      "description": "Completed subjects, skills and projects of Dilnara Uzakbayeva, Information Systems student at KBTU.",
+      "h1": "Portfolio",
+      "lead": "A selection of subjects I have completed at KBTU and what I learned in them.",
+      "sections": [
+        {
+          "heading": "Completed subjects",
+          "items": [
+            { "title": "Algorithms and Data Structures", "text": "Arrays, linked lists, stacks, queues, trees, hash tables and graphs; sorting and searching algorithms and how to estimate their time and memory complexity." },
+            { "title": "Computer Architecture", "text": "How a computer works inside: data representation, the processor and its instructions, the memory hierarchy and input/output." },
+            { "title": "Databases", "text": "The relational model, designing tables and relationships, normalisation and writing SQL queries to store and retrieve data." },
+            { "title": "Statistics", "text": "Describing data with averages and spread, probability, distributions and drawing conclusions from samples." }
+          ]
+        },
+        {
+          "heading": "Skills I am building",
+          "tags": ["SQL queries", "Relational database design", "Algorithmic thinking", "Descriptive statistics", "Explaining informatics to school students", "Planning and filming short videos"]
+        },
+        {
+          "heading": "Projects",
+          "items": [
+            { "title": "This trilingual personal website", "text": "Individual project for the Software Engineering course: requirements, UML design, AI-assisted coding, testing and deployment on InfinityFree. Available in Kazakh, Russian and English." }
+          ]
+        }
+      ]
+    },
+    "activities": {
+      "title": "Activities — Dilnara Uzakbayeva",
+      "description": "Extracurricular activities, hobbies and achievements of Dilnara Uzakbayeva.",
+      "h1": "Activities",
+      "lead": "What I do besides my university classes.",
+      "sections": [
+        {
+          "heading": "Extracurricular work: informatics tutor",
+          "paragraphs": [
+            "I work at an education centre that prepares school students for the Unified National Testing (UNT). I help students prepare for the informatics part of the exam and give additional informatics lessons.",
+            "Teaching shows me how important it is to explain complex topics simply and step by step."
+          ]
+        },
+        {
+          "heading": "Hobbies",
+          "items": [
+            { "title": "Anime", "text": "I enjoy watching anime in my free time — it is how I relax and get inspired." },
+            { "title": "Short videos", "text": "I film short videos for my TikTok account. The most interesting part for me is finding new ideas and turning them into a story." }
+          ]
+        },
+        {
+          "heading": "Achievements",
+          "list": [
+            "Combining full-time study in the 3rd year at KBTU with work as an informatics tutor",
+            "Completing core courses in algorithms, computer architecture, databases and statistics",
+            "Designing, building and publishing this website in three languages"
+          ]
+        }
+      ]
+    },
+    "plans": {
+      "title": "Plans — Dilnara Uzakbayeva",
+      "description": "Future study and career plans of Dilnara Uzakbayeva: becoming a data analyst.",
+      "h1": "Plans",
+      "lead": "In the future I want to become a data analyst.",
+      "sections": [
+        {
+          "heading": "What motivates me",
+          "paragraphs": [
+            "My older brother built a website for the education centre where I work. Today it makes the work of every employee easier. Seeing how one well-made system can help a whole team motivates me to grow in IT and work with data."
+          ]
+        },
+        {
+          "heading": "My next steps",
+          "list": [
+            "Deepen my knowledge of SQL and statistics",
+            "Learn Python for data analysis and data visualisation",
+            "Build small analysis projects on open data",
+            "Look for an internship in data analytics"
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact — Dilnara Uzakbayeva",
+      "description": "Contact Dilnara Uzakbayeva and read the privacy statement of this website.",
+      "h1": "Contact",
+      "lead": "Questions about studies, tutoring or internships are welcome. Write to me using the form below.",
+      "emailLabel": "E-mail:",
+      "privacyHeading": "Privacy statement",
+      "privacy": [
+        "This website does not use cookies, analytics or any third-party services.",
+        "The contact form does not send or store anything on a server. It only opens your own e-mail program with the message filled in, and you decide whether to send it.",
+        "Your browser remembers only the language you chose (in localStorage). You can clear it in your browser settings.",
+        "I do not publish my phone number, address, grades or documents on this website."
+      ]
+    }
+  },
+  "form": {
+    "heading": "Write a message",
+    "name": "Your name",
+    "email": "Your e-mail",
+    "message": "Message",
+    "submit": "Open in my e-mail program",
+    "hint": "Your e-mail program will open with this message. Nothing is sent from this website.",
+    "subject": "Message from the personal website",
+    "errRequired": "Please fill in this field.",
+    "errEmail": "Please enter a valid e-mail address, for example name@example.com.",
+    "errShort": "The message is too short — please write at least 10 characters.",
+    "errLong": "The text is too long.",
+    "summary": "Please correct the highlighted fields.",
+    "success": "Your e-mail program should open now. If it did not, write to me directly at the address shown on this page.",
+    "noEmail": "The contact address has not been published yet."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "Sorry, this page does not exist.",
+    "back": "Go to the home page"
+  }
+}

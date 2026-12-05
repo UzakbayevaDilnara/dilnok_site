@@ -1,0 +1,9 @@
+{
+  "languages": ["kk", "ru", "en"],
+  "defaultLanguage": "kk",
+  "pages": ["index", "education", "portfolio", "activities", "plans", "contact"],
+  "contactEmail": "",
+  "baseUrl": "",
+  "repositoryUrl": "",
+  "year": 2026
+}
