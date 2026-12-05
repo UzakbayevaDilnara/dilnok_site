@@ -93,7 +93,8 @@ test('T09 security: CSP present, no inline scripts/handlers/styles, no external 
     assert.doesNotMatch(h, /\sstyle="/, `${p} inline style`);
     // external *resources* (scripts, styles, images) are forbidden; ordinary <a> links are allowed
     assert.doesNotMatch(h, /src="(https?:)?\/\//, `${p} external src`);
-    assert.doesNotMatch(h, /<link[^>]+href="(https?:)?\/\/(?!www\.w3\.org)/, `${p} external stylesheet/icon`);
+    // canonical / hreflang links point to the site's own public URL and load nothing
+    assert.doesNotMatch(h, /<link(?![^>]*rel="(canonical|alternate)")[^>]+href="(https?:)?\/\//, `${p} external stylesheet/icon`);
   }
   const ht = readFileSync(join(DIST, '.htaccess'), 'utf8');
   assert.match(ht, /X-Forwarded-Proto/);

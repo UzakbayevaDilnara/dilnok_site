@@ -93,6 +93,7 @@ Manual checks in other browsers are recorded in §5 (to be completed by the stud
 | D-06 | T05 | Test demanded unique titles across languages, but kk and ru share "Портфолио" legitimately — **test defect**. | Uniqueness checked within each language. | same | T05 PASS |
 | D-07 | T10 | Privacy regex matched `@example.com` in the e-mail hint as a "TikTok handle" — **test defect**. | Regex requires a handle to start a word. | same | T10 PASS |
 | D-08 | T09 | After adding the GitHub link in the footer, T09 failed: it treated every external `href` (including normal `<a>` links) as an external resource — **test defect**. | Test checks only `src=` and `<link href>`. | `test: …` | T09 PASS |
+| D-09 | T09 | After setting the public base URL, T09 flagged `<link rel="canonical">` / `hreflang` links to the site's own domain as external resources — **test defect**. | Test ignores `rel=canonical/alternate` (they load nothing). | `test: …` | T09 PASS |
 
 Defects found during the agentic review (R-01…R-15) and their regression tests (T15–T17, E18–E20) are listed in `docs/06-agentic-review.md`.
 
