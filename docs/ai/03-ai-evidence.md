@@ -3,7 +3,7 @@
 **Course:** Software Engineering — TSIS #01 · **Date:** 6 December 2026 (Asia/Qyzylorda)
 **Vibe coding platform / AI tool:** Claude (Anthropic), claude.ai app — model **Claude Opus 5.5**
 **Independent reviewer:** separate Claude agent (general-purpose sub-agent, same model), with no access to the conversation
-**Repository:** GitHub — https://github.com/UzakbayevaDilnara/dilnok_site · **Subscription bought:** none
+**Repository:** GitHub — https://github.com/UzakbayevaDilnara/dilnok_site · **Public URL:** https://dilnara-uzakbayeva.free.nf · **Subscription bought:** none
 
 This file preserves the exact prompts and the complete responses of the meaningful AI exchanges of
 the project, in chronological order, with my evaluation of each. Prompts were written in Kazakh /
@@ -24,6 +24,7 @@ response is quoted in full.
 | X9 | Stronger sakura animation | implementation |
 | X10 | Gratitude corner with my own text | implementation |
 | X11 | Seeing the working site before deployment | testing / review |
+| X12 | Deployment to InfinityFree | deployment / debugging |
 
 ---
 
@@ -348,6 +349,24 @@ of what to try (language memory, switching, mobile menu, form errors, gratitude 
 **My answer (exact):** `маған ұнады енді не істеу керек`
 
 **My evaluation:** Seeing the real pages helped me approve the design before deploying to InfinityFree.
+
+---
+
+## X12 — Deployment to InfinityFree (deployment / debugging)
+
+**Prompt (exact):** `кате деп кешеден беры салынбай тур сен салып бершы`
+
+**Response (summary of the complete actions, with my consent at each sign-in):** I signed in to
+InfinityFree myself in the Claude browser. The AI opened the File Manager and read its network
+response: `{"success":false,"error":"FTP login failed"}`. Following an InfinityFree forum
+recommendation, it opened the hosting Control Panel once, after which the File Manager listed
+`htdocs/`. It uploaded `release/site-release-v1.0.zip` from the GitHub repository with
+**Upload → Zip & Extract**, deleted the placeholder `index2.html`, and ran 11 checks on
+https://dilnara-uzakbayeva.free.nf (HTTPS, http→https redirect, 18 pages, language switch and
+memory, 404 status, contact address, cookies) — all PASS (`docs/evidence/deployed-checks.json`).
+
+**My evaluation:** This solved the error I had been stuck on. The root page first still showed the
+placeholder — it was only my browser's cache, confirmed by a fresh request.
 
 ---
 
