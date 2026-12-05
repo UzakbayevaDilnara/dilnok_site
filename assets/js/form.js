@@ -29,18 +29,22 @@
   }
 
   var fields = Array.prototype.slice.call(form.querySelectorAll('input, textarea'));
+  // Errors appear only after the first submit attempt. Showing them on blur moved the
+  // Send button down while it was being clicked, so the click was lost (defect D-03).
+  var attempted = false;
 
   fields.forEach(function (field) {
     field.addEventListener('input', function () {
       if (field.getAttribute('aria-invalid') === 'true') show(field, check(field));
     });
     field.addEventListener('blur', function () {
-      if (field.value.trim()) show(field, check(field));
+      if (attempted) show(field, check(field));
     });
   });
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
+    attempted = true;
     var firstInvalid = null;
     fields.forEach(function (field) {
       var err = check(field);
@@ -60,6 +64,7 @@
     var url = 'mailto:' + encodeURIComponent(d.to).replace('%40', '@') +
       '?subject=' + encodeURIComponent(d.subject + ' — ' + name) +
       '&body=' + encodeURIComponent(message + '\n\n— ' + name + ' <' + email + '>');
+    form.setAttribute('data-last-mailto', url); // read by the automated end-to-end test
     status.textContent = d.success;
     status.className = 'form-status is-success';
     window.location.href = url;

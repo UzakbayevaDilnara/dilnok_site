@@ -12,7 +12,7 @@ KBTU. Individual project for **Software Engineering — TSIS #01 (Vibe-Coded Per
 
 ```bash
 node src/build.mjs        # generate dist/ (fails if a translation is missing)
-node --test tests/        # unit + content tests (no browser needed)
+node --test tests/*.test.mjs        # unit + content tests (no browser needed)
 python3 tests/e2e.py      # browser tests with Playwright (optional, needs Python + Playwright)
 npx serve dist -l 8080    # preview at http://localhost:8080
 ```
@@ -37,7 +37,7 @@ dist/             generated site — upload its CONTENTS to InfinityFree htdocs/
 1. Change the text in **all three** files `content/kk.json`, `content/ru.json`, `content/en.json`
    (same keys, same list lengths).
 2. Set the public e-mail, base URL and repository URL in `content/site.json`.
-3. Run `node src/build.mjs` and `node --test tests/`.
+3. Run `node src/build.mjs` and `node --test tests/*.test.mjs`.
 
 ## Deployment (InfinityFree)
 

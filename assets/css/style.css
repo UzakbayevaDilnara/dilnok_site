@@ -10,11 +10,11 @@
   --accent: #0f6e6e;          /* 6.0:1 on white */
   --accent-strong: #0b5555;
   --accent-soft: #e2f0ef;
-  --warm: #b8502f;            /* 4.9:1 on white */
+  --warm: #9e4020;            /* 6.4:1 on white, 5.5:1 on --warm-soft (was #b8502f: 4.2:1, defect D-04) */
   --warm-soft: #fbe9e1;
   --radius: 14px;
   --shadow: 0 1px 2px rgba(29, 35, 39, .05), 0 6px 20px rgba(29, 35, 39, .06);
-  --wrap: 1080px;
+  --wrap: 1160px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -138,23 +138,25 @@ main:focus { outline: none; }
 .main-nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent-strong); box-shadow: inset 0 -2px 0 var(--accent); }
 
 /* Mobile: collapse the menu only when JavaScript is available */
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
   .has-js-menu .main-nav { display: none; }
   .has-js-menu .main-nav.is-open { display: block; animation: drop .18s ease-out; }
   .main-nav ul { flex-direction: column; padding: 6px 0 4px; }
   .main-nav a { padding: 12px; }
   .brand-role { display: none; }
 }
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   .header-row { flex-wrap: nowrap; }
+  .main-nav ul { flex-wrap: nowrap; gap: 2px; }
+  .main-nav a { white-space: nowrap; padding: 8px 10px; }
   .menu-btn { display: none !important; }
   .main-nav { flex-basis: auto; order: 2; }
   .lang { order: 3; }
   .brand { margin-right: auto; }
 }
-@media (min-width: 900px) and (max-width: 1080px) {
+@media (min-width: 1024px) and (max-width: 1199px) {
   .brand-role { display: none; }
-  .main-nav a { padding: 8px 8px; font-size: .9rem; }
+  .main-nav a { padding: 8px 7px; font-size: .9rem; }
 }
 
 /* ---------- Home ---------- */

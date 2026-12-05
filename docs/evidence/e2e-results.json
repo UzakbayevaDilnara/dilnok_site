@@ -1,0 +1,138 @@
+{
+  "base": "http://127.0.0.1:8099/",
+  "results": [
+    {
+      "id": "E01",
+      "name": "First visit shows three labelled language options",
+      "requirement": "AC-01, FR-01",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E02",
+      "name": "Header switcher opens the same page in the other language, html lang changes",
+      "requirement": "AC-02, FR-07",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E03",
+      "name": "Returning visitor is redirected from root to saved language (ru)",
+      "requirement": "AC-03, FR-08",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E03b",
+      "name": "Root with ?choose still lets visitor pick a language",
+      "requirement": "FR-08",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E04",
+      "name": "Name, study programme and goal visible above the fold (1280x800)",
+      "requirement": "AC-04",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E05",
+      "name": "Desktop navigation fits in a single row (1024, 1280, 1440 px)",
+      "requirement": "NFR-02",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E06",
+      "name": "No horizontal scrolling at 320/360/768/1280/1920 px on all 19 pages",
+      "requirement": "AC-11, NFR-01",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E07",
+      "name": "Mobile menu: hidden by default, opens with button (aria-expanded), Escape closes",
+      "requirement": "AC-11, NFR-03",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E07b",
+      "name": "Mobile visitor reaches Plans via menu (≤ 2 clicks)",
+      "requirement": "NFR-02",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E08",
+      "name": "First Tab focuses visible \"skip to content\" link with focus outline; Enter moves to main",
+      "requirement": "AC-12, NFR-03",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E09",
+      "name": "Invalid form shows translated errors next to fields and focuses first invalid field (kk/ru/en)",
+      "requirement": "AC-08, FR-09",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E10",
+      "name": "Valid form opens mailto: with encoded subject/body; no HTTP request is sent",
+      "requirement": "AC-09, FR-09, NFR-05",
+      "result": "PASS",
+      "detail": "mailto:test.contact@example.com?subject=Message%20from%20the%20personal%20website%20%E2%80"
+    },
+    {
+      "id": "E11",
+      "name": "Contact page shows privacy statement (4 points)",
+      "requirement": "AC-10, FR-06",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E12",
+      "name": "Unknown URL returns 404 status and trilingual page with links home",
+      "requirement": "AC-14, FR-10",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "id": "E13",
+      "name": "All 18 pages: one h1, images have alt, decorative SVG hidden, inputs labelled, lang set",
+      "requirement": "AC-13, NFR-03",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E14",
+      "name": "Text colour contrast ≥ 4.5:1 on all pages (light and dark theme)",
+      "requirement": "NFR-03",
+      "result": "PASS",
+      "detail": "lowest 5.56:1 ('Сәлем, мен —' on light:index)"
+    },
+    {
+      "id": "E15",
+      "name": "No console errors/CSP violations and no third-party requests on 19 pages",
+      "requirement": "NFR-04, NFR-05",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E16",
+      "name": "Without JavaScript: content and navigation visible, language links work",
+      "requirement": "NFR-09",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E17",
+      "name": "Kazakh letters ә ғ қ ң ө ұ ү һ і render with a font glyph",
+      "requirement": "NFR-08",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

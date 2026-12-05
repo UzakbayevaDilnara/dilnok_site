@@ -7,7 +7,7 @@
   "license": "MIT",
   "scripts": {
     "build": "node src/build.mjs",
-    "test": "node src/build.mjs && node --test tests/",
+    "test": "node src/build.mjs && node --test tests/*.test.mjs",
     "serve": "node src/build.mjs && npx --yes serve dist -l 8080"
   },
   "engines": { "node": ">=18" }

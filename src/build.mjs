@@ -37,6 +37,7 @@ export function checkParity(all, languages) {
 
 export function build() {
   const site = readJson('content/site.json');
+  if (process.env.CONTACT_EMAIL !== undefined) site.contactEmail = process.env.CONTACT_EMAIL; // used by tests
   const all = Object.fromEntries(site.languages.map((l) => [l, readJson(`content/${l}.json`)]));
 
   const problems = checkParity(all, site.languages);

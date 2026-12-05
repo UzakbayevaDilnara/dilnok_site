@@ -7,7 +7,7 @@ Requirements and acceptance criteria: `docs/01-requirements.md` (FR-01…FR-11, 
 
 ## Commands
 - Build: `node src/build.mjs` → `dist/`
-- Test: `node --test tests/` (must pass before every commit)
+- Test: `node --test tests/*.test.mjs` (must pass before every commit)
 - Browser tests: `python3 tests/e2e.py` (serves `dist/` itself)
 - Preview: `npx serve dist -l 8080`
 
