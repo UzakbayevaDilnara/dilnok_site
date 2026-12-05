@@ -1,0 +1,18 @@
+{
+  "base": "https://dilnara-uzakbayeva.free.nf/",
+  "date": "2026-12-06",
+  "tool": "Claude built-in browser (Chromium) on the student's computer",
+  "results": [
+    {"id": "D1", "name": "HTTPS: every page served over https with a valid certificate", "requirement": "NFR-05", "result": "PASS", "detail": "18/18 pages loaded via https://"},
+    {"id": "D2", "name": "http:// is redirected to https:// (.htaccess)", "requirement": "NFR-05", "result": "PASS", "detail": "http://…/kk/plans.html -> https://…/kk/plans.html"},
+    {"id": "D3", "name": "All 18 language pages load with correct html lang, one h1, translated title, UTF-8", "requirement": "FR-01..FR-07, NFR-08", "result": "PASS", "detail": "kk 6/6, ru 6/6, en 6/6; characterSet UTF-8"},
+    {"id": "D4", "name": "Language switcher keeps the same page (kk/education -> en/education) and saves choice", "requirement": "AC-02, FR-08", "result": "PASS", "detail": "localStorage lang=en"},
+    {"id": "D5", "name": "Root URL redirects returning visitor to saved language", "requirement": "AC-03", "result": "PASS", "detail": "/ -> /en/index.html"},
+    {"id": "D6", "name": "Unknown URL returns HTTP 404 with trilingual custom page", "requirement": "AC-14, FR-10", "result": "PASS", "detail": "status 404, 3 language blocks"},
+    {"id": "D7", "name": "Contact form posts to mailto:d_uzakbayeva@kbtu.kz; privacy statement present", "requirement": "FR-06, FR-09", "result": "PASS", "detail": "action=mailto:d_uzakbayeva@kbtu.kz"},
+    {"id": "D8", "name": "Gratitude corner shown on home page", "requirement": "FR-12, AC-15", "result": "PASS", "detail": ".ema present on /ru/index.html"},
+    {"id": "D9", "name": "CSS, JS and icons load (styles applied, menu script active)", "requirement": "NFR-06", "result": "PASS", "detail": "1 stylesheet, menu button handled by menu.js"},
+    {"id": "D10", "name": "Cookies on the hosted site", "requirement": "NFR-04", "result": "PASS", "detail": "only InfinityFree __test (disclosed in privacy statement)"},
+    {"id": "D11", "name": "Kazakh letters render correctly on the hosted pages", "requirement": "NFR-08", "result": "PASS", "detail": "see deployed/01-kk-home-https.png"}
+  ]
+}

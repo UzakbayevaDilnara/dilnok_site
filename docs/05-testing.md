@@ -9,7 +9,7 @@
 | Deployed-site tests (same browser suite against the public HTTPS URL) | Playwright | `python3 tests/e2e.py https://<subdomain>/` | 22 + HTTPS checks |
 | Manual user test with another person | Checklist in §5 | — | 1 session |
 
-Raw results: `docs/evidence/e2e-results.json` (local) and `docs/evidence/e2e-results-deployed.json` (deployed).
+Raw results: `docs/evidence/e2e-results.json` (local) and `docs/evidence/deployed-checks.json` (11 checks on https://dilnara-uzakbayeva.free.nf, run in a real browser because the host's anti-bot check blocks command-line tools).
 Screenshots: `docs/evidence/screens/` (36 page screenshots desktop + mobile, menu, form errors, 404, dark theme, no-JS).
 
 ## 2. Requirements traceability (acceptance criterion → test → result)
@@ -40,7 +40,7 @@ Screenshots: `docs/evidence/screens/` (36 page screenshots desktop + mobile, men
 | — content separated, single source per language | NFR-07 | T01, T02, review | PASS |
 | — UTF-8, Kazakh letters | NFR-08 | T05, T11, E17 | PASS |
 | — works without JavaScript | NFR-09 | E16 | PASS |
-| — HTTPS on public URL | NFR-05 | Deployed check D1 (§4) | see `docs/07-launch.md` |
+| — HTTPS on public URL, http→https | NFR-05 | Deployed checks D1, D2 | PASS (deployed) |
 
 ## 3. Test catalogue (executed)
 
