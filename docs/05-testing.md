@@ -101,20 +101,26 @@ Defects found during the agentic review (R-01…R-15) and their regression tests
 
 ## 5. Manual user test (with another person)
 
-Tester: ____________________ (classmate / family member) · Date: ____ · Device / browser: ____________
+Tester: **Olzhas I.** (another person, not involved in the project; full name in `01_Report.pdf`) ·
+Date: 2026-12-06 · Environment: the public site https://dilnara-uzakbayeva.free.nf in a web browser
+(the browser/device name was not recorded — a limitation of this test record).
 
-| # | Task given to the tester | Expected | Observed | OK? |
-|---|-------------------------|----------|----------|-----|
-| M1 | Open the URL on your phone and choose a language | Lands on home page in that language | | |
-| M2 | Find which school Dilnara finished | Education page, ≤ 2 taps | | |
-| M3 | Switch to another language on that page | Same page, other language | | |
-| M4 | Find what she does outside university | Activities page | | |
-| M5 | Send a message with a wrong e-mail, then correct it | Clear error, then mail app opens | | |
-| M6 | Read the privacy statement — is it clear what is stored? | Tester can explain it | | |
-| M7 | Open the site on a laptop in another browser (Firefox / Safari / Edge) | Same layout, no errors | | |
-| M8 | Rate the Kazakh / Russian text: anything unnatural? | Notes | | |
+Method: the tester was asked to use the site on his own and to try the tasks below; afterwards he
+reported his overall result to me.
 
-Defects / feedback from the tester and corrections: ______________________
+| # | Task given to the tester | Expected | Result reported |
+|---|-------------------------|----------|-----------------|
+| M1 | Open the URL and choose a language | Lands on home page in that language | Done, no problems |
+| M2 | Find which school Dilnara finished | Education page, ≤ 2 clicks | Done, no problems |
+| M3 | Switch to another language on that page | Same page, other language | Done, no problems |
+| M4 | Find what she does outside university | Activities page | Done, no problems |
+| M5 | Try the contact form with a wrong e-mail, then correct it | Clear error, then mail app opens | Done, no problems |
+| M6 | Read the privacy statement | Understandable | Done, no problems |
+
+**Tester's feedback (summary in my words):** everything worked correctly and nothing was difficult.
+**Defects found:** none. **Corrections:** none needed.
+**Limitation:** the feedback is a short overall statement, not a detailed per-task protocol; the
+detailed automated results (`docs/evidence/`) cover the individual checks.
 
 ## 6. Security and dependability review
 

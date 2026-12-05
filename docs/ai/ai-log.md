@@ -20,7 +20,14 @@ verification sources).
 | X6 | Debugging | Why does the skip-link test fail and why does the form not react to the click? | Diagnosis: 0.15 s transition (test timing); blur error moves the button (real bug) | — | Test wait; validation only after first submit | E08, E09 pass; screenshot `form-errors-kk.png` |
 | X7 | Refactoring | Make desktop nav fit in kk/ru without shrinking text | Breakpoint 1024 px, `nowrap`, subtitle hidden < 1200 px | — | `assets/css/style.css` | E05 at 1024/1280/1440 px |
 | X8 | Research / privacy | Does InfinityFree set cookies? | Host's `__test` security cookie confirmed (InfinityFree forum) | Privacy statement said "no cookies" → would be a false claim on the hosted site | Privacy text updated in 3 languages | InfinityFree forum posts (sources in report) |
-| X9 | Agentic review | Independent agent reviewed code against requirements, security, a11y, maintainability, content | Findings R-01… in `docs/06-agentic-review.md` | See review | Accepted / corrected / rejected with reasons | Each finding re-checked by test or inspection |
+| X9a | Agentic review | Independent agent reviewed code against requirements, security, a11y, maintainability, content | Findings R-01… in `docs/06-agentic-review.md` | See review | Accepted / corrected / rejected with reasons | Each finding re-checked by test or inspection |
+
+| X10 | Redesign | "тура тур дизайн унаймайды маган" → sakura theme request | Sakura theme, icons, Fuji/hanko art (DD-5) | Redesign broke 3 a11y checks (aria-hidden, gradient text, dark-mode contrast) | Fixed before showing | E13, E14 pass |
+| X11 | Animation | "фонга анимация коса аласын ба лепестки сакуры" | 40+6 petals, 3D flutter, GIF previews | — | — | 22/22 pass |
+| X12 | Content | Gratitude corner for my teacher; then my own Kazakh text | Ema plaque, my text verbatim, ru/en translated | Plaque caused horizontal scroll on 320–360 px | `overflow-x: clip` | E06 pass |
+| X13 | Deployment | "кате деп … сен салып бершы" | AI found "FTP login failed", unlocked it via Control Panel, uploaded with Zip & Extract, ran 11 checks | Browser cache showed the old placeholder for `/` | Placeholder deleted; fresh request verified | `docs/evidence/deployed-checks.json` |
+
+The numbering in `03_AI_Evidence.pdf` (X1–X11) groups some of these steps differently; the content is the same.
 
 ## Context engineering used
 

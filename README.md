@@ -3,7 +3,7 @@
 Trilingual personal website of **Dilnara Uzakbayeva**, 3rd-year Information Systems student at
 KBTU. Individual project for **Software Engineering — TSIS #01 (Vibe-Coded Personal Website)**.
 
-- Public URL: see `04_Demo.txt` (InfinityFree subdomain, HTTPS)
+- Public URL: https://dilnara-uzakbayeva.free.nf
 - Languages: Қазақша (`/kk/`), Русский (`/ru/`), English (`/en/`)
 - Stack: HTML, CSS, vanilla JavaScript, Node.js build script (no npm dependencies, no frameworks)
 - AI assistant used: Claude (Anthropic), model Claude Opus 5.5

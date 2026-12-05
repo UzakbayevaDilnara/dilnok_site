@@ -3,7 +3,7 @@
 ## Scope
 Trilingual (kk, ru, en) static personal website for Dilnara Uzakbayeva (KBTU, Information Systems,
 3rd year). Six pages per language: index, education, portfolio, activities, plans, contact.
-Requirements and acceptance criteria: `docs/01-requirements.md` (FR-01…FR-11, NFR-01…NFR-09, AC-01…AC-14).
+Requirements and acceptance criteria: `docs/01-requirements.md` (FR-01…FR-12, NFR-01…NFR-09, AC-01…AC-15).
 
 ## Commands
 - Build: `node src/build.mjs` → `dist/`
