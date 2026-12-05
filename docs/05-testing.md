@@ -4,7 +4,7 @@
 
 | Level | Tool | Command | Count |
 |-------|------|---------|-------|
-| Static / unit tests (content, generated HTML, security rules) | Node.js `node:test` | `node --test tests/*.test.mjs` | 17 (T01–T17) |
+| Static / unit tests (content, generated HTML, security rules) | Node.js `node:test` | `node --test tests/*.test.mjs` | 18 (T01–T18) |
 | End-to-end browser tests (Chromium, desktop + mobile emulation) | Playwright (Python) | `python3 tests/e2e.py` | 22 (E01–E20, E03b, E07b) |
 | Deployed-site tests (same browser suite against the public HTTPS URL) | Playwright | `python3 tests/e2e.py https://<subdomain>/` | 22 + HTTPS checks |
 | Manual user test with another person | Checklist in §5 | — | 1 session |
@@ -30,6 +30,7 @@ Screenshots: `docs/evidence/screens/` (36 page screenshots desktop + mobile, men
 | AC-12 skip link + visible focus | NFR-03 | E08 | PASS |
 | AC-13 one h1, unique title, alt text | NFR-03 | T05, E13 | PASS |
 | AC-14 trilingual 404 | FR-10 | T14, E12 | PASS |
+| AC-15 gratitude corner | FR-12 | T18, screenshots `desktop-*-index.png` | PASS |
 | — navigation on every page, current page marked | FR-11 | T08 | PASS |
 | — navigation fits one row on desktop | NFR-02 | E05 | PASS (after fix D-01) |
 | — colour contrast ≥ 4.5:1 text, ≥ 3:1 fields | NFR-03 | E14 (light + dark), E20 | PASS (after D-04, R-04) |
@@ -62,6 +63,7 @@ Screenshots: `docs/evidence/screens/` (36 page screenshots desktop + mobile, men
 | T15 | Contact form enabled when e-mail configured | forms |
 | T16 | `.htaccess` CSP equals meta CSP | security |
 | T17 | Release build refuses empty contact e-mail | process |
+| T18 | Gratitude corner present in kk/ru/en | content |
 | E01–E04 | Language entry page, switching, memory, hero | navigation / i18n |
 | E05 | Desktop menu on one row at 1024–1440 px | responsive |
 | E06 | No horizontal scroll at 320/360/768/1280/1920 px | responsive |

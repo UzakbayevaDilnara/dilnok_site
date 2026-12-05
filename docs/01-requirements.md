@@ -64,6 +64,7 @@ or any other person, grades, documents, phone number, home address, student ID.
 | FR-09 | The contact form shall validate name, e-mail and message in the visitor's language and, when valid, open the visitor's mail program with a pre-filled message. | Must |
 | FR-10 | The site shall show a custom, trilingual 404 page with links back to the home pages. | Should |
 | FR-11 | The primary navigation shall be present on every page and indicate the current page. | Must |
+| FR-12 | The Home page shall contain a "gratitude corner" with a thank-you note to the course teacher in all three languages (added at the student's request after prototype review). | Could |
 
 ## 7. Non-functional requirements
 
@@ -110,6 +111,9 @@ or any other person, grades, documents, phone number, home address, student ID.
 
 **US-08 — Wrong address.** As a visitor who mistyped a URL, I want a helpful page.
 - AC-14: *Given* a non-existent URL, *then* a trilingual 404 page with links to the three home pages is shown.
+
+**US-09 — Say thank you.** As the site owner, I want a small corner on the home page to thank my teacher.
+- AC-15: *Given* I open the Home page in any language, *then* a gratitude note to Zhomart agai is shown in that language, styled as a Japanese *ema* plaque, with a heading.
 
 ## 9. Prioritised backlog and iterations
 

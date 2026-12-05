@@ -161,3 +161,11 @@ test('T17 release build refuses to run without a contact e-mail (R-01)', () => {
   execFileSync('node', [join(ROOT, 'src/build.mjs')], { env: { ...process.env, CONTACT_EMAIL: 'test.contact@example.com' }, stdio: 'ignore' });
   assert.ok(failed);
 });
+
+test('T18 gratitude corner to the teacher on every home page (FR-12, AC-15)', () => {
+  for (const lang of site.languages) {
+    const h = html(`${lang}/index.html`);
+    assert.match(h, /<section class="block wrap reveal thanks-corner" aria-labelledby="thanks-title">/, lang);
+    assert.ok(h.includes(esc(all[lang].pages.index.thanks.to)), lang);
+  }
+});

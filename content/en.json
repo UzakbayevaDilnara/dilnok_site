@@ -60,7 +60,13 @@
           "title": "Plans",
           "text": "Why I want to work in data analytics and my next steps."
         }
-      ]
+      ],
+      "thanks": {
+        "heading": "Gratitude corner",
+        "to": "To Zhomart agai",
+        "text": "Thank you very much for the Software Engineering course and this assignment! Thanks to you, for the first time I went through the whole path myself — from requirements to testing and publishing a website. I am grateful for your knowledge and your time.",
+        "signature": "With respect, Dilnara"
+      }
     },
     "education": {
       "title": "Education — Dilnara Uzakbayeva",

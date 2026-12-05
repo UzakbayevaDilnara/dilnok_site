@@ -7,7 +7,7 @@ same key. The build stops if a key is missing in any language (see `tests/conten
 
 | Page | Content item | KK | RU | EN | Source / owner |
 |------|-------------|----|----|----|----------------|
-| Home | Name, one-line intro, career goal, quick links | ✔ | ✔ | ✔ | Text by the student (D. Uzakbayeva) |
+| Home | Name, one-line intro, career goal, quick links, gratitude note to the teacher | ✔ | ✔ | ✔ | Text by the student (D. Uzakbayeva); thank-you text drafted with AI, approved/edited by the student |
 | Education | KBTU, Information Systems, 3rd year, school No. 3 (Aktobe) | ✔ | ✔ | ✔ | Student |
 | Portfolio | 4 completed subjects + descriptions; skills; this website as a project | ✔ | ✔ | ✔ | Subject list: student. Descriptions: drafted with AI from typical course topics, **to be checked by the student against the KBTU syllabi** (review R-09) |
 | Activities | Hobbies (anime, short-video creation), tutoring informatics for UNT, achievements | ✔ | ✔ | ✔ | Student |
@@ -41,6 +41,7 @@ No external images, icon packs, fonts, CSS frameworks or JavaScript libraries ar
 | Tutoring at a UNT preparation centre | Public (generic) | Name and address of the centre **omitted** |
 | Brother's role as motivation | Public (generic) | Name **omitted**; no permission sought to name him → he is not identified |
 | Contact e-mail (`d_uzakbayeva@kbtu.kz`) | Public | University e-mail, not a personal one; form opens the visitor's own mail program |
+| Teacher's first name in the gratitude note ("Жомарт ағай") | Public | Positive note; first name + honorific only, no photo, surname or contacts; the name is already public in course materials |
 | Photographs of the student | **Omitted** | Not required; reduces risk |
 | Photographs of other people (students, colleagues) | **Omitted** | No permission obtained |
 | Grades, GPA, transcripts, certificates | **Omitted** | Forbidden by brief |

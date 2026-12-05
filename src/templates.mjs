@@ -235,6 +235,18 @@ export function renderHome(ctx) {
     <section class="block wrap reveal">
       <h2 id="overview">${esc(p.cardsHeading)}</h2>
       <div class="grid grid-4">${cards}</div>
+    </section>
+    <section class="block wrap reveal thanks-corner" aria-labelledby="thanks-title">
+      <h2 id="thanks-title">${esc(p.thanks.heading)}</h2>
+      <figure class="ema">
+        <span class="ema-cord" aria-hidden="true"></span>
+        <svg class="ema-flower" aria-hidden="true" focusable="false" viewBox="-12 -12 24 24" width="44" height="44">${blossom(0, 0, 11, 'i-petal')}</svg>
+        <blockquote>
+          <p class="ema-to">${esc(p.thanks.to)}</p>
+          <p>${esc(p.thanks.text)}</p>
+        </blockquote>
+        <figcaption>— ${esc(p.thanks.signature)}</figcaption>
+      </figure>
     </section>`;
 }
 

@@ -409,6 +409,41 @@ main:focus { outline: none; }
 }
 .tags li:hover { transform: translateY(-2px) rotate(-1deg); background: var(--accent-soft); }
 
+/* ---------- Gratitude corner: an "ema" wooden plaque ---------- */
+.thanks-corner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.thanks-corner h2 { justify-content: center; }
+.ema {
+  position: relative; margin: 34px 0 0; max-width: 620px; width: 100%;
+  padding: 92px 38px 32px;
+  background:
+    repeating-linear-gradient(92deg, rgba(150, 100, 60, .06) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #fbe8cf, #f3d5ae);
+  background-color: #f6dcb9; /* solid fallback; also lets the contrast test see the real background */
+  color: #3d2a1f;
+  clip-path: polygon(50% 0, 100% 74px, 100% 100%, 0 100%, 0 74px);
+  border-radius: 0 0 18px 18px;
+  filter: drop-shadow(0 10px 18px rgba(120, 60, 40, .18));
+  transform-origin: 50% -30px;
+  animation: ema-swing 6s ease-in-out infinite;
+}
+.ema::before { /* inner border line like a carved frame */
+  content: ""; position: absolute; inset: 10px; pointer-events: none;
+  clip-path: polygon(50% 0, 100% 66px, 100% 100%, 0 100%, 0 66px);
+  border: 2px solid rgba(160, 90, 50, .35); border-radius: 0 0 12px 12px;
+}
+.ema-cord { /* red string with a hole */
+  position: absolute; left: 50%; top: 40px; width: 12px; height: 12px; margin-left: -6px;
+  border-radius: 50%; background: #7a4a2c; box-shadow: 0 0 0 3px #c63b3b;
+}
+.ema-flower { position: absolute; right: 26px; top: 76px; opacity: .95; }
+.ema-flower .i-petal path { fill: var(--petal-2); }
+.ema-flower .i-core { fill: #fff3c4; }
+.ema blockquote { margin: 0; }
+.ema blockquote p { margin: 0 0 .8em; font-size: 1.05rem; }
+.ema .ema-to { font-weight: 900; font-size: 1.25rem; color: #9c2442; }
+.ema figcaption { font-weight: 800; color: #6b3f2a; }
+@keyframes ema-swing { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+
 /* ---------- Contact ---------- */
 .email-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700; }
 .contact-grid { display: grid; gap: 20px; padding-top: 16px; padding-bottom: 48px; align-items: start; }
