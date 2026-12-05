@@ -69,7 +69,8 @@ def main():
     base = sys.argv[1] if len(sys.argv) > 1 else None
     deployed = bool(base)
     if not deployed:
-        env = dict(os.environ, CONTACT_EMAIL=os.environ.get('CONTACT_EMAIL', 'test.contact@example.com'))
+        site_email = json.load(open(os.path.join(ROOT, 'content', 'site.json')))['contactEmail']
+        env = dict(os.environ, CONTACT_EMAIL=os.environ.get('CONTACT_EMAIL', site_email or 'test.contact@example.com'))
         subprocess.run(['node', os.path.join(ROOT, 'src', 'build.mjs')], check=True, env=env, cwd=ROOT)
         base = serve()
     if not base.endswith('/'):
