@@ -1,5 +1,10 @@
 {
-  "meta": { "lang": "en", "langName": "English", "short": "EN", "ogLocale": "en_US" },
+  "meta": {
+    "lang": "en",
+    "langName": "English",
+    "short": "EN",
+    "ogLocale": "en_US"
+  },
   "site": {
     "name": "Dilnara Uzakbayeva",
     "role": "Information Systems student · KBTU"
@@ -35,10 +40,26 @@
       "ctaSecondary": "Contact me",
       "cardsHeading": "On this website",
       "cards": [
-        { "page": "education", "title": "Education", "text": "KBTU, Information Systems, and the school where I studied before." },
-        { "page": "portfolio", "title": "Portfolio", "text": "Subjects I have completed and the skills I am building." },
-        { "page": "activities", "title": "Activities", "text": "Tutoring informatics, hobbies and what I am proud of." },
-        { "page": "plans", "title": "Plans", "text": "Why I want to work in data analytics and my next steps." }
+        {
+          "page": "education",
+          "title": "Education",
+          "text": "KBTU, Information Systems, and the school where I studied before."
+        },
+        {
+          "page": "portfolio",
+          "title": "Portfolio",
+          "text": "Subjects I have completed and the skills I am building."
+        },
+        {
+          "page": "activities",
+          "title": "Activities",
+          "text": "Tutoring informatics, hobbies and what I am proud of."
+        },
+        {
+          "page": "plans",
+          "title": "Plans",
+          "text": "Why I want to work in data analytics and my next steps."
+        }
       ]
     },
     "education": {
@@ -77,20 +98,42 @@
         {
           "heading": "Completed subjects",
           "items": [
-            { "title": "Algorithms and Data Structures", "text": "Arrays, linked lists, stacks, queues, trees, hash tables and graphs; sorting and searching algorithms and how to estimate their time and memory complexity." },
-            { "title": "Computer Architecture", "text": "How a computer works inside: data representation, the processor and its instructions, the memory hierarchy and input/output." },
-            { "title": "Databases", "text": "The relational model, designing tables and relationships, normalisation and writing SQL queries to store and retrieve data." },
-            { "title": "Statistics", "text": "Describing data with averages and spread, probability, distributions and drawing conclusions from samples." }
+            {
+              "title": "Algorithms and Data Structures",
+              "text": "Arrays, linked lists, stacks, queues, trees, hash tables and graphs; sorting and searching algorithms and how to estimate their time and memory complexity."
+            },
+            {
+              "title": "Computer Architecture",
+              "text": "How a computer works inside: data representation, the processor and its instructions, the memory hierarchy and input/output."
+            },
+            {
+              "title": "Databases",
+              "text": "The relational model, designing tables and relationships, normalisation and writing SQL queries to store and retrieve data."
+            },
+            {
+              "title": "Statistics",
+              "text": "Describing data with averages and spread, probability, distributions and drawing conclusions from samples."
+            }
           ]
         },
         {
           "heading": "Skills I am building",
-          "tags": ["SQL queries", "Relational database design", "Algorithmic thinking", "Descriptive statistics", "Explaining informatics to school students", "Planning and filming short videos"]
+          "tags": [
+            "SQL queries",
+            "Relational database design",
+            "Algorithmic thinking",
+            "Descriptive statistics",
+            "Explaining informatics to school students",
+            "Planning and filming short videos"
+          ]
         },
         {
           "heading": "Projects",
           "items": [
-            { "title": "This trilingual personal website", "text": "Individual project for the Software Engineering course: requirements, UML design, AI-assisted coding, testing and deployment on InfinityFree. Available in Kazakh, Russian and English." }
+            {
+              "title": "This trilingual personal website",
+              "text": "Individual project for the Software Engineering course: requirements, UML design, AI-assisted coding, testing and deployment on InfinityFree. Available in Kazakh, Russian and English."
+            }
           ]
         }
       ]
@@ -111,8 +154,14 @@
         {
           "heading": "Hobbies",
           "items": [
-            { "title": "Anime", "text": "I enjoy watching anime in my free time — it is how I relax and get inspired." },
-            { "title": "Short videos", "text": "I film short videos for my TikTok account. The most interesting part for me is finding new ideas and turning them into a story." }
+            {
+              "title": "Anime",
+              "text": "I enjoy watching anime in my free time — it is how I relax and get inspired."
+            },
+            {
+              "title": "Short videos",
+              "text": "I film short videos for my TikTok account. The most interesting part for me is finding new ideas and turning them into a story."
+            }
           ]
         },
         {
@@ -156,7 +205,7 @@
       "emailLabel": "E-mail:",
       "privacyHeading": "Privacy statement",
       "privacy": [
-        "This website does not use cookies, analytics or any third-party services.",
+        "This website itself does not use cookies, analytics or third-party services. The free hosting provider (InfinityFree) adds one technical cookie, __test, to check that visitors are real browsers.",
         "The contact form does not send or store anything on a server. It only opens your own e-mail program with the message filled in, and you decide whether to send it.",
         "Your browser remembers only the language you chose (in localStorage). You can clear it in your browser settings.",
         "I do not publish my phone number, address, grades or documents on this website."

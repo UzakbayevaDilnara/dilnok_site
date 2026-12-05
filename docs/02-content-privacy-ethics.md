@@ -61,7 +61,7 @@ with his agreement to be mentioned to be confirmed by the student before launch.
 | Bias in generated text | Generated text can be generic, overly promotional, or use stereotypes (e.g. about gender in IT). | Text kept factual and in the student's own voice; reviewed in all three languages. |
 | Translation errors | Machine-assisted Kazakh can be unnatural or wrong. | Student reviews Kazakh and Russian; key-parity test catches missing strings. |
 | Account security | Hosting, GitHub and e-mail accounts could be taken over. | Unique passwords + 2FA on GitHub and e-mail; no passwords or FTP credentials in the repository or submission; `.gitignore` excludes `.env` and FTP configs. |
-| Visitor privacy | Tracking scripts or third-party fonts leak visitor data. | No analytics, cookies or third-party requests; CSP `default-src 'self'`. |
+| Visitor privacy | Tracking scripts or third-party fonts leak visitor data. | No analytics, cookies or third-party requests from the site's code; CSP `default-src 'self'`. The host's mandatory `__test` anti-bot cookie is disclosed in the privacy statement. |
 
 ## 4. Contact method
 
