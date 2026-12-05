@@ -91,7 +91,9 @@ test('T09 security: CSP present, no inline scripts/handlers/styles, no external 
     assert.doesNotMatch(h, /<script(?![^>]*\ssrc=)[^>]*>/, `${p} inline script`);
     assert.doesNotMatch(h, /\son[a-z]+="/, `${p} inline handler`);
     assert.doesNotMatch(h, /\sstyle="/, `${p} inline style`);
-    assert.doesNotMatch(h, /(src|href)="(https?:)?\/\/(?!www\.w3\.org)/, `${p} external resource`);
+    // external *resources* (scripts, styles, images) are forbidden; ordinary <a> links are allowed
+    assert.doesNotMatch(h, /src="(https?:)?\/\//, `${p} external src`);
+    assert.doesNotMatch(h, /<link[^>]+href="(https?:)?\/\/(?!www\.w3\.org)/, `${p} external stylesheet/icon`);
   }
   const ht = readFileSync(join(DIST, '.htaccess'), 'utf8');
   assert.match(ht, /X-Forwarded-Proto/);
