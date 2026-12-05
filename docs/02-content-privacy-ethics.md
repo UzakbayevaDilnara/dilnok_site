@@ -9,7 +9,7 @@ same key. The build stops if a key is missing in any language (see `tests/conten
 |------|-------------|----|----|----|----------------|
 | Home | Name, one-line intro, career goal, quick links | ✔ | ✔ | ✔ | Text by the student (D. Uzakbayeva) |
 | Education | KBTU, Information Systems, 3rd year, school No. 3 (Aktobe) | ✔ | ✔ | ✔ | Student |
-| Portfolio | 4 completed subjects + descriptions; skills; this website as a project | ✔ | ✔ | ✔ | Student; descriptions written from course topics |
+| Portfolio | 4 completed subjects + descriptions; skills; this website as a project | ✔ | ✔ | ✔ | Subject list: student. Descriptions: drafted with AI from typical course topics, **to be checked by the student against the KBTU syllabi** (review R-09) |
 | Activities | Hobbies (anime, short-video creation), tutoring informatics for UNT, achievements | ✔ | ✔ | ✔ | Student |
 | Plans | Data-analyst goal, motivation (brother's website for the centre), learning steps | ✔ | ✔ | ✔ | Student |
 | Contact | Contact form, e-mail, privacy statement | ✔ | ✔ | ✔ | Student |
@@ -21,7 +21,7 @@ same key. The build stops if a key is missing in any language (see `tests/conten
 | Asset | Type | Source / owner | Licence |
 |-------|------|---------------|---------|
 | `assets/img/favicon.svg` (initials "DU") | Icon | Created for this project | MIT (project licence) |
-| `assets/img/og.svg` monogram | Illustration | Created for this project | MIT |
+| Home page bar-chart / monogram illustration (inline SVG) | Illustration | Created for this project | MIT |
 | Inline SVG icons (menu, arrow, mail) | Icons | Hand-written for this project | MIT |
 | Fonts | — | System fonts only; nothing downloaded | — |
 | Photographs, certificates | — | **None published** | — |

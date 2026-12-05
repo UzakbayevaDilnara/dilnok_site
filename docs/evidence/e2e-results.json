@@ -17,7 +17,7 @@
     },
     {
       "id": "E03",
-      "name": "Returning visitor is redirected from root to saved language (ru)",
+      "name": "Returning visitor goes to the language they clicked (ru), even after opening a shared /en/ link",
       "requirement": "AC-03, FR-08",
       "result": "PASS",
       "detail": ""
@@ -65,6 +65,13 @@
       "detail": ""
     },
     {
+      "id": "E18",
+      "name": "Landscape phone 640x360: last menu link fully visible when menu is open",
+      "requirement": "NFR-01, NFR-03",
+      "result": "PASS",
+      "detail": "y=159"
+    },
+    {
       "id": "E08",
       "name": "First Tab focuses visible \"skip to content\" link with focus outline; Enter moves to main",
       "requirement": "AC-12, NFR-03",
@@ -84,6 +91,20 @@
       "requirement": "AC-09, FR-09, NFR-05",
       "result": "PASS",
       "detail": "mailto:test.contact@example.com?subject=Message%20from%20the%20personal%20website%20%E2%80"
+    },
+    {
+      "id": "E19",
+      "name": "Very long message shows \"too long for e-mail link\" notice instead of a broken mailto",
+      "requirement": "FR-09, NFR-09",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E20",
+      "name": "Form field border contrast >= 3:1 against the page",
+      "requirement": "NFR-03",
+      "result": "PASS",
+      "detail": "3.64:1"
     },
     {
       "id": "E11",

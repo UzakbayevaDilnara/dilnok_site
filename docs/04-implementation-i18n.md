@@ -31,7 +31,7 @@
 | Development tools | Node.js built-ins; Playwright and Mermaid CLI only for tests/diagrams (not shipped) |
 | Unused code | Script check: every top-level CSS class selector in `style.css` is used in `src/` or `assets/js/` (0 unused); every icon in `templates.mjs` is used |
 | Placeholder text | None (test T13); contact e-mail is configured in `content/site.json` — the form is disabled with a translated notice until it is set |
-| Fabricated claims | Checked every sentence against the student's answers (see `docs/06-agentic-review.md`); skills phrased as "building/studied", achievements limited to verifiable facts |
+| Fabricated claims | Checked every sentence against the student's answers; the independent review found two overstated items (role "оқытушы/преподаватель" and sole authorship of the website) — both corrected (R-08, R-09) |
 | Exposed secrets | None — `git grep -i -E "password\|secret\|token\|api[_-]?key"` over code (excluding docs) returns no matches |
 
 ## T5. Three-language experience

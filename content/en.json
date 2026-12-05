@@ -169,7 +169,7 @@
           "list": [
             "Combining full-time study in the 3rd year at KBTU with work as an informatics tutor",
             "Completing core courses in algorithms, computer architecture, databases and statistics",
-            "Designing, building and publishing this website in three languages"
+            "Designing, building and publishing this trilingual website with the help of an AI coding assistant"
           ]
         }
       ]
@@ -226,7 +226,8 @@
     "errLong": "The text is too long.",
     "summary": "Please correct the highlighted fields.",
     "success": "Your e-mail program should open now. If it did not, write to me directly at the address shown on this page.",
-    "noEmail": "The contact address has not been published yet."
+    "noEmail": "The contact address has not been published yet.",
+    "tooLongForMail": "The message is too long for an e-mail link. Please shorten it, or copy the text and send it directly to the address above."
   },
   "notFound": {
     "title": "Page not found",

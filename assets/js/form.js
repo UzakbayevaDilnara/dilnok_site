@@ -5,6 +5,7 @@
   var form = document.getElementById('contact-form');
   if (!form) return;
 
+  form.noValidate = true; // JS validation replaces the browser's; without JS native validation still works (R-14)
   var d = form.dataset;
   var status = form.querySelector('.form-status');
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -64,6 +65,12 @@
     var url = 'mailto:' + encodeURIComponent(d.to).replace('%40', '@') +
       '?subject=' + encodeURIComponent(d.subject + ' — ' + name) +
       '&body=' + encodeURIComponent(message + '\n\n— ' + name + ' <' + email + '>');
+    // Long (especially Cyrillic) messages make mailto: URLs that some mail programs cut off (R-03).
+    if (url.length > 1800) {
+      status.textContent = d.tooLong;
+      status.className = 'form-status is-error';
+      return;
+    }
     form.setAttribute('data-last-mailto', url); // read by the automated end-to-end test
     status.textContent = d.success;
     status.className = 'form-status is-success';

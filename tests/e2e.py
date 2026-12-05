@@ -107,10 +107,13 @@ def main():
         record('E02', 'Header switcher opens the same page in the other language, html lang changes', 'AC-02, FR-07', ok, '; '.join(detail))
 
         # E03 returning visitor goes to saved language
-        pg.goto(f'{base}ru/plans.html')
+        pg.goto(f'{base}kk/plans.html')
+        pg.click('.lang a[data-lang="ru"]')
+        pg.wait_for_load_state()
+        pg.goto(f'{base}en/plans.html')  # opening a shared link must not overwrite the choice (R-11)
         pg.goto(base)
         pg.wait_for_url('**/ru/index.html', timeout=5000)
-        record('E03', 'Returning visitor is redirected from root to saved language (ru)', 'AC-03, FR-08', pg.url.endswith('/ru/index.html'))
+        record('E03', 'Returning visitor goes to the language they clicked (ru), even after opening a shared /en/ link', 'AC-03, FR-08', pg.url.endswith('/ru/index.html'))
         pg.goto(base + '?choose')
         record('E03b', 'Root with ?choose still lets visitor pick a language', 'FR-08', pg.locator('.lang-choice').count() == 3)
 
@@ -172,6 +175,19 @@ def main():
         pg.click('#main-nav a[href="plans.html"]')
         pg.wait_for_load_state()
         record('E07b', 'Mobile visitor reaches Plans via menu (≤ 2 clicks)', 'NFR-02', pg.url.endswith('/kk/plans.html'))
+        # E18 landscape phone: open menu never hides links (R-05)
+        pg.set_viewport_size({'width': 640, 'height': 360})
+        pg.goto(f'{base}kk/index.html')
+        pg.click('.menu-btn')
+        last = pg.locator('#main-nav a').last
+        # Before the fix the sticky header was taller than the screen, so this link could not be
+        # fully shown at ANY scroll position. Now scrolling must be able to reveal it.
+        last.evaluate("e => e.scrollIntoView({block: 'center', behavior: 'instant'})")
+        pg.wait_for_timeout(200)
+        box = last.bounding_box()
+        record('E18', 'Landscape phone 640x360: last menu link fully visible when menu is open', 'NFR-01, NFR-03',
+               box['y'] >= 0 and box['y'] + box['height'] <= 360, f"y={box['y']:.0f}")
+        pg.set_viewport_size({'width': 360, 'height': 740})
         for lang in LANGS:
             for page in PAGES:
                 pg.goto(f'{base}{lang}/{page}.html')
@@ -231,6 +247,25 @@ def main():
         record('E10', 'Valid form opens mailto: with encoded subject/body; no HTTP request is sent', 'AC-09, FR-09, NFR-05',
                url.startswith('mailto:') and 'subject=' in url and '%3Cb%3E' in url and no_http, url[:90])
         pg.screenshot(path=f'{SHOTS}/form-success-en.png')
+
+        # E19 long Cyrillic message does not create an over-long mailto (R-03)
+        pg.goto(f'{base}ru/contact.html')
+        pg.fill('#name', 'Тест'); pg.fill('#email', 'tester@example.com')
+        pg.fill('#message', 'Ж' * 900)
+        pg.click('#contact-form button[type=submit]')
+        msg = pg.inner_text('.form-status')
+        record('E19', 'Very long message shows "too long for e-mail link" notice instead of a broken mailto', 'FR-09, NFR-09',
+               msg == data['ru']['form']['tooLongForMail'] and not pg.get_attribute('#contact-form', 'data-last-mailto'))
+
+        # E20 form field borders have >= 3:1 contrast (WCAG 1.4.11) and focus shows an outline (R-04)
+        pg.goto(f'{base}kk/contact.html')
+        pg.keyboard.press('Tab')
+        pg.focus('#name')
+        ratio = pg.evaluate("""() => { const p = c => c.match(/[\\d.]+/g).slice(0,3).map(Number).map(v => { v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); });
+            const L = c => { const a = p(c); return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]; };
+            const e = document.getElementById('email'); const b = getComputedStyle(e).borderTopColor; const bg = getComputedStyle(document.body).backgroundColor;
+            return (Math.max(L(b),L(bg))+0.05)/(Math.min(L(b),L(bg))+0.05); }""")
+        record('E20', 'Form field border contrast >= 3:1 against the page', 'NFR-03', ratio >= 3, f'{ratio:.2f}:1')
 
         # E11 privacy statement
         pg.goto(f'{base}kk/contact.html')

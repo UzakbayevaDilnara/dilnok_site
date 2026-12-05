@@ -1,16 +1,21 @@
 // Static tests on content and generated HTML. Run: node src/build.mjs && node --test tests/*.test.mjs
-import { test } from 'node:test';
+import { test, before } from 'node:test';
+import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkParity } from '../src/build.mjs';
-import { esc } from '../src/templates.mjs';
+import { esc, CSP, CSP_HEADER } from '../src/templates.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
 const site = JSON.parse(readFileSync(join(ROOT, 'content/site.json'), 'utf8'));
 const all = Object.fromEntries(site.languages.map((l) => [l, JSON.parse(readFileSync(join(ROOT, `content/${l}.json`), 'utf8'))]));
+// Always test a fresh build (R-15); a test address enables the contact form.
+before(() => {
+  execFileSync('node', [join(ROOT, 'src/build.mjs')], { env: { ...process.env, CONTACT_EMAIL: 'test.contact@example.com' }, stdio: 'ignore' });
+});
 const html = (p) => readFileSync(join(DIST, p), 'utf8');
 const pages = site.languages.flatMap((l) => site.pages.map((p) => `${l}/${p}.html`));
 
@@ -88,7 +93,7 @@ test('T09 security: CSP present, no inline scripts/handlers/styles, no external 
     assert.doesNotMatch(h, /\sstyle="/, `${p} inline style`);
     assert.doesNotMatch(h, /(src|href)="(https?:)?\/\/(?!www\.w3\.org)/, `${p} external resource`);
   }
-  const ht = readFileSync(join(ROOT, 'public/.htaccess'), 'utf8');
+  const ht = readFileSync(join(DIST, '.htaccess'), 'utf8');
   assert.match(ht, /X-Forwarded-Proto/);
   assert.match(ht, /ErrorDocument 404 \/404\.html/);
 });
@@ -128,4 +133,28 @@ test('T13 no placeholder or lorem text left in output', () => {
 test('T14 404 page uses absolute links to all three home pages (AC-14)', () => {
   const h = html('404.html');
   for (const l of site.languages) assert.ok(h.includes(`href="/${l}/index.html"`), l);
+});
+
+test('T15 contact form is enabled when an e-mail is configured (R-01)', () => {
+  for (const lang of site.languages) {
+    const h = html(`${lang}/contact.html`);
+    assert.match(h, /action="mailto:test\.contact@example\.com"/, lang);
+    assert.doesNotMatch(h, /type="submit" disabled/, lang);
+  }
+});
+
+test('T16 .htaccess CSP header equals the <meta> CSP + frame-ancestors (R-06)', () => {
+  const ht = readFileSync(join(DIST, '.htaccess'), 'utf8');
+  assert.ok(ht.includes(`Content-Security-Policy "${CSP_HEADER}"`));
+  assert.ok(html('kk/index.html').includes(`content="${CSP}"`));
+  assert.doesNotMatch(ht, /__CSP__/);
+});
+
+test('T17 release build refuses to run without a contact e-mail (R-01)', () => {
+  if (site.contactEmail) return; // only meaningful while the address is not yet set
+  let failed = false;
+  try { execFileSync('node', [join(ROOT, 'src/build.mjs'), '--release'], { env: { ...process.env, CONTACT_EMAIL: '' }, stdio: 'ignore' }); }
+  catch { failed = true; }
+  execFileSync('node', [join(ROOT, 'src/build.mjs')], { env: { ...process.env, CONTACT_EMAIL: 'test.contact@example.com' }, stdio: 'ignore' });
+  assert.ok(failed);
 });

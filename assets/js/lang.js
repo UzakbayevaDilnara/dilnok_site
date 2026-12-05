@@ -15,7 +15,7 @@
   // Root page: send returning visitors to their language (unless ?choose is present).
   if (document.body && document.body.getAttribute('data-root') === 'true') {
     var saved = read();
-    if (SUPPORTED.indexOf(saved) !== -1 && window.location.search.indexOf('choose') === -1) {
+    if (SUPPORTED.indexOf(saved) !== -1 && !new URLSearchParams(window.location.search).has('choose')) {
       window.location.replace(saved + '/index.html');
       return;
     }
@@ -26,7 +26,6 @@
     if (link) save(link.getAttribute('data-lang'));
   });
 
-  // Visiting a language page also counts as a choice.
-  var htmlLang = document.documentElement.getAttribute('lang');
-  if (!document.body.hasAttribute('data-root') && !document.body.classList.contains('page-404')) save(htmlLang);
+  // Only an explicit click is a "choice" (FR-08). Opening a shared /en/ link must not
+  // overwrite the visitor's saved language (R-11).
 })();

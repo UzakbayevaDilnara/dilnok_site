@@ -10,9 +10,12 @@ export function esc(value) {
     .replace(/'/g, '&#39;');
 }
 
-const CSP =
+// Single source of the Content-Security-Policy: used in the <meta> tag and written into
+// dist/.htaccess by the build (R-06). frame-ancestors only works as an HTTP header.
+export const CSP =
   "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; " +
   "font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:";
+export const CSP_HEADER = CSP + "; frame-ancestors 'none'";
 
 const icon = {
   menu: '<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -73,7 +76,7 @@ function footer(ctx) {
   return `
 <footer class="site-footer">
   <div class="wrap footer-row">
-    <p>${esc(t.ui.rights)}, ${site.year} · <a href="contact.html#privacy">${esc(t.ui.privacyLink)}</a>${source}</p>
+    <p>${esc(t.ui.rights)}, ${esc(site.year)} · <a href="contact.html#privacy">${esc(t.ui.privacyLink)}</a>${source}</p>
     <p class="footer-langs">${langs}</p>
     <p class="muted">${esc(t.ui.footerNote)}</p>
   </div>
@@ -141,7 +144,7 @@ function section(s, i) {
         .join('')}</div>`
     : '';
   return `
-    <section class="block wrap reveal" aria-labelledby="${id}">
+    <section class="block wrap reveal">
       <h2 id="${id}">${esc(s.heading)}</h2>
       ${meta}${paras}${list}${tags}${items}
     </section>`;
@@ -157,7 +160,7 @@ export function renderHome(ctx) {
   const p = t.pages.index;
   const cards = p.cards
     .map(
-      (c) => `<a class="card card-link" href="${c.page}.html"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="card-more">${esc(t.ui.readMore)} ${icon.arrow}</span></a>`
+      (c) => `<a class="card card-link" href="${esc(c.page)}.html"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="card-more">${esc(t.ui.readMore)} ${icon.arrow}</span></a>`
     )
     .join('');
   return `
@@ -174,7 +177,7 @@ export function renderHome(ctx) {
       </div>
       <div class="hero-visual reveal">${heroArt}</div>
     </section>
-    <section class="block wrap reveal" aria-labelledby="overview">
+    <section class="block wrap reveal">
       <h2 id="overview">${esc(p.cardsHeading)}</h2>
       <div class="grid grid-4">${cards}</div>
     </section>`;
@@ -193,11 +196,10 @@ export function renderContact(ctx) {
       type === 'textarea'
         ? `<textarea id="${id}" name="${id}" rows="6" ${attrs} aria-describedby="${id}-err"></textarea>`
         : `<input id="${id}" name="${id}" type="${type}" ${attrs} aria-describedby="${id}-err">`;
-    return `<div class="field"><label for="${id}">${esc(label)}</label>${input}<p class="field-error" id="${id}-err" aria-live="polite"></p></div>`;
+    return `<div class="field"><label for="${id}">${esc(label)}</label>${input}<p class="field-error" id="${id}-err"></p></div>`;
   };
   const form = `
-      <form class="contact-form card" id="contact-form" novalidate
-        action="${email ? 'mailto:' + esc(email) : ''}" method="post" enctype="text/plain"
+      <form class="contact-form card" id="contact-form"${email ? ` action="mailto:${esc(email)}"` : ''} method="post" enctype="text/plain"
         data-to="${esc(email)}"
         data-subject="${esc(f.subject)}"
         data-err-required="${esc(f.errRequired)}"
@@ -205,12 +207,13 @@ export function renderContact(ctx) {
         data-err-short="${esc(f.errShort)}"
         data-err-long="${esc(f.errLong)}"
         data-summary="${esc(f.summary)}"
-        data-success="${esc(f.success)}">
+        data-success="${esc(f.success)}"
+        data-too-long="${esc(f.tooLongForMail)}">
         <h2 id="form-title">${esc(f.heading)}</h2>
         <p class="form-status" role="status" aria-live="polite"></p>
         ${field('name', 'text', f.name, 'autocomplete="name" required maxlength="80"')}
         ${field('email', 'email', f.email, 'autocomplete="email" required maxlength="120" inputmode="email"')}
-        ${field('message', 'textarea', f.message, 'required minlength="10" maxlength="2000"')}
+        ${field('message', 'textarea', f.message, 'required minlength="10" maxlength="1000"')}
         <p class="hint">${esc(f.hint)}</p>
         <button class="btn btn-primary" type="submit"${email ? '' : ' disabled'}>${icon.mail} ${esc(f.submit)}</button>
       </form>`;
@@ -242,7 +245,7 @@ export function renderRoot(all, site) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="${CSP}">
-  <title>${esc(def.site.name)} · Dilnara Uzakbayeva</title>
+  <title>${esc(def.site.name)} · ${esc(all.en.site.name)}</title>
   <meta name="description" content="${esc(def.pages.index.description)} / ${esc(all.en.pages.index.description)}">
   ${alternates}
   <link rel="alternate" hreflang="x-default" href="index.html">

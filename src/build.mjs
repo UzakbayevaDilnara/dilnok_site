@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, statSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { layout, renderGeneric, renderHome, renderContact, renderRoot, render404 } from './templates.mjs';
+import { layout, renderGeneric, renderHome, renderContact, renderRoot, render404, CSP_HEADER } from './templates.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -45,7 +45,20 @@ export function build() {
     console.error('Translation check failed:\n  ' + problems.join('\n  '));
     process.exit(1);
   }
-  if (!site.contactEmail) console.warn('WARNING: content/site.json contactEmail is empty — contact form is disabled.');
+  // Routing slugs in cards must be identical in every language (R-12)
+  for (const lang of site.languages) {
+    const slugs = all[lang].pages.index.cards.map((c) => c.page).join(',');
+    const base = all[site.languages[0]].pages.index.cards.map((c) => c.page).join(',');
+    if (slugs !== base || !all[lang].pages.index.cards.every((c) => site.pages.includes(c.page))) {
+      console.error(`Card links differ or are unknown in ${lang}: ${slugs}`);
+      process.exit(1);
+    }
+  }
+  const release = process.argv.includes('--release');
+  if (!site.contactEmail) {
+    if (release) { console.error('RELEASE build needs contactEmail in content/site.json (R-01).'); process.exit(1); }
+    console.warn('WARNING: content/site.json contactEmail is empty — contact form is disabled.');
+  }
 
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(DIST, { recursive: true });
@@ -64,7 +77,9 @@ export function build() {
   writeFileSync(join(DIST, '404.html'), render404(all, site), 'utf8');
 
   cpSync(join(ROOT, 'assets'), join(DIST, 'assets'), { recursive: true });
-  for (const f of ['.htaccess', 'robots.txt']) cpSync(join(ROOT, 'public', f), join(DIST, f));
+  cpSync(join(ROOT, 'public', 'robots.txt'), join(DIST, 'robots.txt'));
+  const htaccess = readFileSync(join(ROOT, 'public', '.htaccess'), 'utf8').replace('__CSP__', CSP_HEADER);
+  writeFileSync(join(DIST, '.htaccess'), htaccess, 'utf8');
 
   // Size budget (NFR-06): HTML + CSS + JS of a page must stay under 100 KB.
   const assetsSize = ['assets/css/style.css', 'assets/js/lang.js', 'assets/js/menu.js', 'assets/js/form.js']

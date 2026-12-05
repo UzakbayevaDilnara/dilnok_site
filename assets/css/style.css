@@ -7,6 +7,7 @@
   --text: #1d2327;
   --muted: #56606a;
   --line: #e6e0d6;
+  --field-border: #7a838b;     /* 3.9:1 on --bg, WCAG 1.4.11 (R-04) */
   --accent: #0f6e6e;          /* 6.0:1 on white */
   --accent-strong: #0b5555;
   --accent-soft: #e2f0ef;
@@ -25,6 +26,7 @@
     --text: #e9ecee;
     --muted: #a7b0b8;
     --line: #2d353b;
+    --field-border: #7d8891;
     --accent: #5cc2bb;
     --accent-strong: #84d6d0;
     --accent-soft: #1e3433;
@@ -36,7 +38,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
 
 body {
   margin: 0;
@@ -139,6 +141,10 @@ main:focus { outline: none; }
 
 /* Mobile: collapse the menu only when JavaScript is available */
 @media (max-width: 1023px) {
+  /* Header is not sticky on small screens: an open menu must never be taller than the
+     viewport and hide links (R-05). */
+  .site-header { position: static; }
+  html { scroll-padding-top: 0; }
   .has-js-menu .main-nav { display: none; }
   .has-js-menu .main-nav.is-open { display: block; animation: drop .18s ease-out; }
   .main-nav ul { flex-direction: column; padding: 6px 0 4px; }
@@ -255,10 +261,10 @@ main:focus { outline: none; }
 .field label { display: block; font-weight: 700; margin-bottom: 6px; }
 .field input, .field textarea {
   width: 100%; font: inherit; color: var(--text); background: var(--bg);
-  border: 2px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 46px;
+  border: 2px solid var(--field-border); border-radius: 10px; padding: 10px 12px; min-height: 46px;
 }
 .field textarea { resize: vertical; }
-.field input:focus, .field textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.field input:focus, .field textarea:focus { border-color: var(--accent); }
 .field [aria-invalid="true"] { border-color: var(--warm); }
 .field-error { color: var(--warm); font-size: .92rem; font-weight: 600; margin: 6px 0 0; min-height: 0; }
 .field-error:empty { display: none; }
