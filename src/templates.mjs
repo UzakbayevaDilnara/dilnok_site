@@ -84,7 +84,10 @@ const heroArt = `
 </svg>`;
 
 // Falling sakura petals (pure CSS animation, hidden from assistive tech, off with reduced motion).
-const petals = `<div class="sakura" aria-hidden="true">${'<span class="petal"></span>'.repeat(18)}</div>`;
+// Two layers: many petals behind the content, a few light ones drifting in front of it.
+const petals =
+  `<div class="sakura" aria-hidden="true">${'<span class="petal"></span>'.repeat(40)}</div>` +
+  `<div class="sakura sakura-front" aria-hidden="true">${'<span class="petal"></span>'.repeat(6)}</div>`;
 
 function langSwitcher(ctx) {
   const items = ctx.site.languages
